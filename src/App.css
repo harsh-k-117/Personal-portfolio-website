@@ -246,16 +246,17 @@ section h2 {
    FOOTER
 ========================= */
 
-footer {
-    margin-top: 80px;
-    padding: 30px;
+.footer {
+  text-align: center;
+  padding: 30px 20px;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a0a0b0;
+  font-size: 14px;
+}
 
-    text-align: center;
-
-    background: rgba(2, 6, 23, .85);
-    border-top: 1px solid rgba(255, 255, 255, .08);
-
-    color: #94a3b8;
+.footer p {
+  margin: 8px 0;
 }
 
 /* =========================
