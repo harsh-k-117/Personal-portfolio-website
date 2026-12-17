@@ -1,4 +1,40 @@
 /* =========================
+   GLOBAL BUTTON STYLING
+========================= */
+
+.contact-links a,
+#resume a,
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 20px;
+
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+.contact-links a:hover,
+#resume a:hover,
+.project-links a:hover {
+    background: #6366f1;
+    border-color: #6366f1;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+}
+
+
+/* =========================
    NAVBAR
 ========================= */
 
@@ -37,6 +73,7 @@ nav a {
 nav a:hover {
     color: #60a5fa;
 }
+
 
 /* =========================
    HERO
@@ -86,6 +123,7 @@ nav a:hover {
     transform: translateY(-3px);
 }
 
+
 /* =========================
    GENERAL SECTIONS
 ========================= */
@@ -102,6 +140,7 @@ section h2 {
     color: white;
     font-weight: 600;
 }
+
 
 /* =========================
    PROJECTS
@@ -155,27 +194,6 @@ section h2 {
     margin-top: 20px;
 }
 
-.project-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 10px 18px;
-    border-radius: 8px;
-
-    background: #2563eb;
-    color: white;
-
-    text-decoration: none;
-    white-space: nowrap;
-
-    transition: .25s;
-}
-
-.project-links a:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
-}
 
 /* =========================
    SKILLS
@@ -184,24 +202,33 @@ section h2 {
 .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 16px;
 }
 
 .skill {
-    padding: 10px 18px;
-    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-    background: rgba(30, 41, 59, .6);
-    border: 1px solid rgba(255, 255, 255, .08);
+    padding: 10px 20px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
 
     backdrop-filter: blur(10px);
-    transition: .25s;
+    transition: all 0.3s ease;
 }
 
 .skill:hover {
-    background: #2563eb;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    background: #6366f1;
+    border-color: #6366f1;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
 }
 
 /* =========================
@@ -242,22 +269,47 @@ section h2 {
     background: #2563eb;
 }
 
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+
+/* =========================
+   RESUME SECTION
+========================= */
+
+#resume a {
+    margin-top: 16px;
+}
+
+
 /* =========================
    FOOTER
 ========================= */
 
 .footer {
-  text-align: center;
-  padding: 30px 20px;
-  margin-top: 60px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: #a0a0b0;
-  font-size: 14px;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 60px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: #a0a0b0;
+    font-size: 14px;
 }
 
 .footer p {
-  margin: 8px 0;
+    margin: 8px 0;
 }
+
 
 /* =========================
    RESPONSIVE DESIGN
@@ -301,58 +353,8 @@ section h2 {
     .project-links {
         gap: 12px;
     }
+
+    .contact-links {
+        gap: 12px;
+    }
 }
-
-
-/*=============================
-CONTACT ME SECTION
-===============================*/
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 24px;
-}
-
-.contact-links a {
-  display: inline-block;
-  padding: 10px 20px;
-  color: #ffffff;
-  text-decoration: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-.contact-links a:hover {
-  background: #6366f1;
-  border-color: #6366f1;
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
-}
-
-
-/*=============================
-RESUME SECTION
-===============================*/
-
-#resume a {
-  display: inline-block;
-  padding: 10px 20px;
-  margin-top: 16px;
-  color: #ffffff;
-  text-decoration: none;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-
-#resume a:hover {
-  background: #6366f1;
-  border-color: #6366f1;
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
-}   
