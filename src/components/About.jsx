@@ -1,18 +1,22 @@
-function About () {
-    return (
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                A.I. & Data Science student.
-                <br />
-                Learning Web Development as side-quest.
-                <br />
-                I code best with a cup of coffee.
-                <br />
-                This site is my developer dashboard.
-            </p>
-        </section>
-    )
+function About() {
+  return (
+    <section id="about" className="about">
+      <p className="section-eyebrow">A LITTLE ABOUT ME</p>
+
+      <h2>Curiosity drives everything I do.</h2>
+
+      <p className="about-description">
+        I'm an Artificial Intelligence and Data Science student
+        with an interest in technology and software development.
+
+        I enjoy understanding how things work, experimenting with
+        new ideas, and learning through hands-on projects.
+
+        Outside academics, I'm exploring web development and
+        continuously expanding my skills one project at a time.
+      </p>
+    </section>
+  );
 }
 
 export default About;
