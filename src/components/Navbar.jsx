@@ -1,7 +1,8 @@
 function Navbar() {
     return (
-        <nav>
+        <nav className="navbar">
             <h2>Developer Dashboard</h2>
+
             <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
