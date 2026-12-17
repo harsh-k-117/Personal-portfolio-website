@@ -87,25 +87,27 @@ function Projects () {
 
                         <p>{project.description}</p>
 
-                        {project.github && ( 
-                            <a
-                            href={project?.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            >
-                                View on GitHub
-                            </a>
-                        )}
+                        <div className="project-links">
+                            {project.github && ( 
+                                <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >
+                                    View on GitHub
+                                </a>
+                            )}
 
-                        {project.liveDemo && (
-                            <a 
-                            href={project.liveDemo}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            >
-                                Live Demo
-                            </a>
-                        )}
+                            {project.liveDemo && (
+                                <a 
+                                href={project.liveDemo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                >
+                                    Live Demo
+                                </a>
+                            )}
+                        </div>
                     </div>
                 ))}
             </div>

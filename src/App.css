@@ -1,62 +1,4 @@
 /* =========================
-   GLOBAL
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    overflow-x: hidden;
-    position: relative;
-
-    background:
-        radial-gradient(circle at top left, rgba(37,99,235,.25) 0%, transparent 35%),
-        radial-gradient(circle at bottom right, rgba(124,58,237,.25) 0%, transparent 35%),
-        linear-gradient(135deg, #0b1022 0%, #111827 55%, #0b1022 100%);
-}
-
-/* Decorative Grid */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -2;
-
-    background-image:
-        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-
-    background-size: 70px 70px;
-}
-
-/* Glow Effects */
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-
-    background:
-        radial-gradient(circle at 10% 5%, rgba(59,130,246,.35), transparent 20%),
-        radial-gradient(circle at 90% 90%, rgba(139,92,246,.35), transparent 25%),
-        radial-gradient(circle at 70% 40%, rgba(14,165,233,.12), transparent 18%);
-}
-
-/* =========================
    NAVBAR
 ========================= */
 
@@ -73,7 +15,7 @@ nav {
 
     background: rgba(2, 6, 23, .75);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
 }
 
 nav h2 {
@@ -108,6 +50,8 @@ nav a:hover {
 .hero h1 {
     font-size: 3.6rem;
     margin-bottom: 20px;
+    color: white;
+    font-weight: 700;
 }
 
 .hero p {
@@ -118,9 +62,10 @@ nav a:hover {
     font-size: 1.1rem;
 }
 
+/* HERO BUTTON */
+
 .hero button {
     margin-top: 35px;
-
     padding: 14px 34px;
 
     border: none;
@@ -133,7 +78,7 @@ nav a:hover {
     cursor: pointer;
 
     transition: .25s;
-    box-shadow: 0 10px 25px rgba(59,130,246,.35);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, .35);
 }
 
 .hero button:hover {
@@ -142,7 +87,7 @@ nav a:hover {
 }
 
 /* =========================
-   SECTIONS
+   GENERAL SECTIONS
 ========================= */
 
 section {
@@ -154,6 +99,8 @@ section {
 section h2 {
     font-size: 2.2rem;
     margin-bottom: 30px;
+    color: white;
+    font-weight: 600;
 }
 
 /* =========================
@@ -168,24 +115,23 @@ section h2 {
 
 .project-card {
     padding: 28px;
-
     border-radius: 16px;
 
-    background: rgba(30,41,59,.55);
+    background: rgba(30, 41, 59, .55);
     backdrop-filter: blur(14px);
 
-    border: 1px solid rgba(255,255,255,.08);
+    border: 1px solid rgba(255, 255, 255, .08);
 
     box-shadow:
-        0 10px 30px rgba(0,0,0,.35),
-        inset 0 1px rgba(255,255,255,.05);
+        0 10px 30px rgba(0, 0, 0, .35),
+        inset 0 1px rgba(255, 255, 255, .05);
 
     transition: .3s;
 }
 
 .project-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(96,165,250,.35);
+    border-color: rgba(96, 165, 250, .35);
 }
 
 .project-card h3 {
@@ -196,6 +142,39 @@ section h2 {
 .project-card p {
     color: #cbd5e1;
     line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* PROJECT LINKS */
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.project-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: .25s;
+}
+
+.project-links a:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
 
 /* =========================
@@ -210,22 +189,19 @@ section h2 {
 
 .skill {
     padding: 10px 18px;
-
     border-radius: 999px;
 
-    background: rgba(30,41,59,.6);
-
-    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(30, 41, 59, .6);
+    border: 1px solid rgba(255, 255, 255, .08);
 
     backdrop-filter: blur(10px);
-
     transition: .25s;
 }
 
 .skill:hover {
     background: #2563eb;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(37,99,235,.35);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
 }
 
 /* =========================
@@ -236,10 +212,10 @@ section h2 {
     width: 260px;
     padding: 12px;
 
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid rgba(255, 255, 255, .1);
     border-radius: 8px;
 
-    background: rgba(255,255,255,.05);
+    background: rgba(255, 255, 255, .05);
     color: white;
 
     outline: none;
@@ -276,15 +252,14 @@ footer {
 
     text-align: center;
 
-    background: rgba(2,6,23,.85);
-
-    border-top: 1px solid rgba(255,255,255,.08);
+    background: rgba(2, 6, 23, .85);
+    border-top: 1px solid rgba(255, 255, 255, .08);
 
     color: #94a3b8;
 }
 
 /* =========================
-   RESPONSIVE
+   RESPONSIVE DESIGN
 ========================= */
 
 @media (max-width: 768px) {
@@ -298,6 +273,7 @@ footer {
     nav ul {
         flex-wrap: wrap;
         justify-content: center;
+        gap: 16px;
     }
 
     .hero {
@@ -320,25 +296,8 @@ footer {
     #ai button {
         width: 100%;
     }
-}
 
-.project-links {
-    display: flex;
-    gap: 16px;
-    margin-top: 20px;
-}
-
-.project-links a {
-    display: inline-block;
-    padding: 9px 18px;
-    border-radius: 8px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    transition: .25s;
-}
-
-.project-links a:hover {
-    background: #1d4ed8;
-    transform: translateY(-2px);
+    .project-links {
+        gap: 12px;
+    }
 }
