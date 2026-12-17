@@ -321,3 +321,24 @@ footer {
         width: 100%;
     }
 }
+
+.project-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.project-links a {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.project-links a:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
