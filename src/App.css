@@ -239,6 +239,31 @@ section p {
    6. SKILLS
 ================================= */
 
+.skills-section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin-bottom: 45px;
+}
+
+.skill-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.skill-category {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.skill-category h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
 .skills {
   display: flex;
   flex-wrap: wrap;
@@ -246,23 +271,19 @@ section p {
 }
 
 .skill {
-  display: inline-flex;
-  align-items: center;
+  padding: 9px 16px;
 
-  padding: 9px 17px;
-
-  color: var(--text-secondary);
-  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-size: 0.88rem;
 
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 5px;
 
   transition: var(--transition);
 }
 
 .skill:hover {
-  color: var(--text-primary);
   border-color: var(--accent-primary);
   background: var(--accent-muted);
 }
@@ -272,41 +293,181 @@ section p {
    7. PROJECTS
 ================================= */
 
+.projects-section {
+  padding-top: var(--section-spacing);
+  padding-bottom: var(--section-spacing);
+}
+
+.projects-section .section-eyebrow {
+  color: var(--accent-primary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+}
+
+.projects-section h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin-bottom: 42px;
+}
+
+/* Project grid */
+
 .projects {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
 }
 
-.project-card {
-  padding: 28px;
+/* Individual project card */
 
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-
+  border-radius: 8px;
   transition: var(--transition);
 }
 
 .project-card:hover {
   border-color: rgba(130, 150, 189, 0.4);
   background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-3px);
 }
+
+/* Featured projects */
+
+.project-card.featured {
+  grid-column: span 2;
+  padding: 36px;
+}
+
+/* Date and category */
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.project-meta span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.2px;
+}
+
+/* Project title */
 
 .project-card h3 {
-  font-size: 1.25rem;
-  margin-bottom: 10px;
+  color: var(--text-primary);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+  margin-bottom: 14px;
 }
 
+/* Project description */
+
 .project-card p {
-  margin-bottom: 12px;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.85;
+  margin-bottom: 24px;
 }
+
+/* Technology labels */
+
+.project-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: auto;
+  margin-bottom: 24px;
+}
+
+.project-technologies span {
+  padding: 5px 10px;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  background: var(--accent-muted);
+  border: 1px solid rgba(130, 150, 189, 0.12);
+  border-radius: 4px;
+}
+
+/* Project links */
 
 .project-links {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 20px;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  background: var(--accent-muted);
+  border: 1px solid rgba(130, 150, 189, 0.25);
+  border-radius: 5px;
+  transition: var(--transition);
+}
+
+.project-links a:hover {
+  background: rgba(130, 150, 189, 0.22);
+  border-color: var(--accent-primary);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card.featured {
+    grid-column: span 1;
+    padding: 28px;
+  }
+
+  .project-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-card,
+  .project-card.featured {
+    padding: 22px;
+  }
+
+  .project-card h3 {
+    font-size: 1.15rem;
+  }
+
+  .project-card p {
+    font-size: 0.88rem;
+  }
+
+  .project-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
 }
 
 
