@@ -4,19 +4,19 @@
 
 :root {
   /* Backgrounds */
-  --bg-primary: #0c1220;
-  --bg-secondary: #111a2b;
-  --bg-card: rgba(255, 255, 255, 0.035);
+  --bg-primary: #0d1110;
+  --bg-secondary: #141a19;
+  --bg-card: var(--bg-secondary);
 
   /* Accent colours */
-  --accent-primary: #8296bd;
-  --accent-hover: #a0b2d3;
-  --accent-muted: rgba(130, 150, 189, 0.12);
+  --accent-primary: #c4a86b;
+  --accent-hover: #d6bc80;
+  --accent-muted: rgba(196, 168, 107, 0.12);
 
   /* Text */
-  --text-primary: #f1f3f7;
-  --text-secondary: #a0a9b8;
-  --text-muted: #788397;
+  --text-primary: #e9e5d8;
+  --text-secondary: #9aa39b;
+  --text-muted: #78847b;
 
   /* Borders */
   --border-color: rgba(255, 255, 255, 0.09);
@@ -27,6 +27,10 @@
 
   /* Effects */
   --transition: all 0.3s ease;
+
+  /* Font families */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Geist', sans-serif;
 }
 
 /* ==============================
@@ -45,7 +49,7 @@ html {
 }
 
 body {
-  font-family: 'Geist', sans-serif;
+  font-family: var(--font-body);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.7;
@@ -100,7 +104,7 @@ a {
 
 ::selection {
   background: var(--accent-primary);
-  color: #0c1220;
+  color: var(--bg-primary);
 }
 
 /* ==============================
@@ -116,7 +120,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #35425a;
+  background: var(--border-color);
   border-radius: 10px;
 }
 

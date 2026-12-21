@@ -19,13 +19,12 @@ function Hero() {
       </p>
 
       <h1>
-        Hello, I'm <span>Harsh Kulkarni.</span>
+        Harsh <span> Kulkarni.</span>
       </h1>
 
       <p className="hero-description">
-        Interested in technology, curious about how things work,
-        and always learning something new. I enjoy turning ideas
-        into things people can actually use.
+        I’m an AI and Data Science student working on software, data
+        analysis and sensor-based projects.
       </p>
 
       <div className="hero-actions">

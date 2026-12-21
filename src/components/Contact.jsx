@@ -15,10 +15,6 @@ function Contact() {
           Email <span>↗</span>
         </a>
 
-        <a href="tel:+91937328476">
-          Phone
-        </a>
-
         <a
           href="https://www.linkedin.com/in/harsh-kulkarni-22869a318/"
           target="_blank"

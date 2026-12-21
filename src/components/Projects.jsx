@@ -1,3 +1,5 @@
+import ruralSaathiDashboard from '../assets/projects/ruralsaathi/dashboard.png';
+
 function Projects() {
   const projects = [
     {
@@ -33,6 +35,8 @@ function Projects() {
         'Built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
       technologies: ['React', 'Node.js', 'Express', 'SQLite', 'Electron'],
       github: 'https://github.com/harsh-k-117/RuralSaathi.git',
+      image: ruralSaathiDashboard,
+      imageAlt: 'Screenshot of the project',
       featured: true
     },
 
@@ -121,52 +125,48 @@ function Projects() {
 
       <div className="projects">
         {projects.map((project) => (
-          <article
-            className={`project-card ${project.featured ? 'featured' : ''}`}
-            key={project.id}
+          <article 
+          className={`project-card ${project.featured ? 'featured' : ''}`}
+          key={project.title}
           >
 
-            <div className="project-meta">
-              <span>{project.category}</span>
-              <span>{project.date}</span>
-            </div>
+            <div className="project-content">
 
-            <h3>{project.title}</h3>
+              <div className="meta">
+                <span>{project.date}</span>
+                <span>{project.category}</span>
+              </div>  
 
-            <p>{project.description}</p>
+              <h3>{project.title}</h3>
 
-            <div className="project-technologies">
-              {project.technologies.map((technology) => (
-                <span key={technology}>
-                  {technology}
-                </span>
-              ))}
-            </div>
+              <p>{project.description}</p>
 
-            {(project.github || project.liveDemo) && (
+              <div className="project-technologies">
+                {project.technologies.map((technology) => (
+                  <span key={technology}>{technology}</span>
+                ))}
+              </div>
+
               <div className="project-links">
-
                 {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View on GitHub ↗
+                  <a href={project.github} target="_blank" rel="noopener noreferrer">
+                    View on Github ↗
                   </a>
                 )}
 
                 {project.liveDemo && (
-                  <a
-                    href={project.liveDemo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                  <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
                     Live Demo ↗
                   </a>
-                )}
+                )}               
+              </div>   
+                                          
+            </div>
 
-              </div>
+            {project.image && (
+              <figure className="project-image">
+                <img src={project.image} alt={project.imageAlt} />
+              </figure>
             )}
 
           </article>
