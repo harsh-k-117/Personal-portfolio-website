@@ -1,3 +1,5 @@
+import aboutImage from '../assets/about-image.png';
+
 function About() {
   return (
     <section id="about" className="about">
