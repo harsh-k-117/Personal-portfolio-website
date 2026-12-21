@@ -1,16 +1,16 @@
 function Skills() {
   const skillCategories = [
     {
-      title: 'Programming & Development',
-      skills: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Node.js', 'Python', 'Java', 'C/C++']
+      title: 'LANGUAGES',
+      skills: ['HTML', 'CSS', 'JavaScript', 'Python', 'C/C++']
     },
     {
-      title: 'Tools & Technologies',
-      skills: ['Git', 'GitHub', 'Prompt Engineering', 'Vibe Coding']
+      title: 'FRAMEWORKS & TOOLS',
+      skills: ['React', 'Node', 'Git', 'GitHub']
     },
     {
-      title: 'Core Competencies',
-      skills: ['DSA', 'Communication', 'Leadership', 'Teamwork', 'Documentation', 'English']
+      title: 'TECHNICAL AREAS',
+      skills: ['DSA', 'Prompt Engineering', 'Vibe Coding']
     }
   ];
 
@@ -21,8 +21,12 @@ function Skills() {
       <h2>Skills & Technologies</h2>
 
       <div className="skill-categories">
-        {skillCategories.map((category) => (
+        {skillCategories.map((category, index) => (
           <div className="skill-category" key={category.title}>
+            <span className="skill-index">
+              0{index+1}
+            </span>
+
             <h3>{category.title}</h3>
 
             <div className="skills">
@@ -32,6 +36,7 @@ function Skills() {
                 </span>
               ))}
             </div>
+            
           </div>
         ))}
       </div>
