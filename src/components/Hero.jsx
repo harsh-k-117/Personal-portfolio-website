@@ -23,8 +23,8 @@ function Hero() {
       </h1>
 
       <p className="hero-description">
-        I’m an AI and Data Science student working on software, data
-        analysis and sensor-based projects.
+        Still figuring a lot out; but having a good time working on data analysis,
+        DSA and software development with some serious amount of VibeCoding.
       </p>
 
       <div className="hero-actions">

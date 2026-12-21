@@ -1,7 +1,7 @@
 function Navbar() {
     return (
         <nav className="navbar">
-            <h2>Developer Dashboard</h2>
+            <h2>HK Portfolio</h2>
 
             <ul>
                 <li><a href="#about">About</a></li>
@@ -9,7 +9,7 @@ function Navbar() {
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#resume">Resume</a></li>
                 <li><a href="#ai">Ask AI</a></li>
-                <li><a href="#contact">Contact Me</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     );

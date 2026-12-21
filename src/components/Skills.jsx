@@ -10,7 +10,11 @@ function Skills() {
     },
     {
       title: 'TECHNICAL AREAS',
-      skills: ['DSA', 'Prompt Engineering', 'Vibe Coding']
+      skills: ['DSA', 'Prompt Engineering', 'Vibe Coding', 'Full-stack Web Development']
+    },
+    {
+      title: 'OTHER',
+      skills: ['Documentation', 'Communication', 'Attention to Detail', 'English proficiency']
     }
   ];
 
@@ -36,7 +40,7 @@ function Skills() {
                 </span>
               ))}
             </div>
-            
+
           </div>
         ))}
       </div>

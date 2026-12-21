@@ -8,24 +8,20 @@ function About() {
         <div className="about-content">
           <p className="section-eyebrow">A LITTLE ABOUT ME</p>
 
-          <h2>Curiosity drives everything I do.</h2>
+          <h2>Mostly curious and often caffeinated.</h2>
 
           <p className="about-description">
-            I'm an Artificial Intelligence and Data Science student
-            with an interest in technology and software development.
+            I'm a B.Tech Third Year student who loves to find patterns, making sense of numbers, and using code to solve real problems.
+            I'm also learning Web Development (as a side quest).
 
-            I enjoy understanding how things work, experimenting with
-            new ideas, and learning through hands-on projects.
-
-            Outside academics, I'm exploring web development and
-            continuously expanding my skills one project at a time.            
+            Outside academics, I'm a fan of Coffee and Energy-drinks.          
           </p>
         </div>
 
         <figure className="about-image">
           <img src={aboutImage} alt="Laptop and a cup of coffee" />
         </figure>
-        
+
       </div>
     </section>
   );

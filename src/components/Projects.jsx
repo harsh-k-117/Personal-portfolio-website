@@ -1,9 +1,35 @@
+import Daily from '../assets/projects/the-daily/daily-img.png';
+import Portfolio from '../assets/projects/portfolio/portfolio-img.png';
+import ReRouteimg from '../assets/projects/reroute/ReRoute-image.jpg';
 import ruralSaathiDashboard from '../assets/projects/ruralsaathi/dashboard.png';
+import TravelRec from '../assets/projects/travelrec/travel-image.png';
+import FraudNetra from '../assets/projects/fraudNetra/Fraud-Netra-image.png';
+import SolarImg from '../assets/projects/solar/solar-tracking.jpg';
+import ShapeWiz from '../assets/projects/shapewiz/shapes.png';
+import GeoSurvey from '../assets/projects/geo-survey/geo-img.png';
+import Accident from '../assets/projects/accident-sensing/accident-img.png';
+
 
 function Projects() {
   const projects = [
+
     {
       id: 1,
+      title: 'Private Habit Tracker',
+      category: 'Vibe Coding',
+      date: 'December 2026',
+      description:
+        'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
+      technologies: ['Claude code', 'Google Firebase'],
+      github: 'https://github.com/harsh-k-117/The-daily.git',
+      liveDemo: 'https://harsh-k-117.github.io/The-daily/',
+      image: Daily,
+      imageAlt: 'Daily habit tracker',
+      featured: false
+    },
+
+    {
+      id: 2,
       title: 'Personal Portfolio Website',
       category: 'Web Development',
       date: 'December 2026',
@@ -11,37 +37,42 @@ function Projects() {
         'My personal developer portfolio, built to showcase my projects, skills and learning journey. Currently evolving into a React-based website with plans to integrate an AI-powered portfolio assistant.',
       technologies: ['React', 'JavaScript', 'CSS', 'Vite'],
       github: 'https://github.com/harsh-k-117/Personal-portfolio-website.git',
+      liveDemo: 'https://harsh-k-117.github.io/Personal-portfolio-website/',
+      image: Portfolio,
+      imageAlt: 'Portfolio website',
       featured: false
     },
 
     {
-      id: 2,
+      id: 3,
       title: 'ReRoute',
       category: 'Hackathon Project · Vortexa 3.0',
       date: 'October 2026',
       description:
         'Built a delivery planning system that assigns deliveries to vehicles while respecting capacity and time windows. When disruptions occur, such as road closures, vehicle breakdowns or urgent deliveries, the system replans from the current state while preserving completed stops. Features route maps, vehicle timelines, delivery status tracking and a simulation clock. Developed a Python and FastAPI planning engine with an independent plan validator, alongside a React dashboard. Improved my understanding of route optimisation, validation and rapid team-based development during a 12-hour hackathon.',
-      technologies: ['Python', 'FastAPI', 'React', 'Route Planning'],
+      technologies: ['Python', 'FastAPI', 'React', 'AI-assisted coding'],
       github: 'https://github.com/harsh-k-117/ReRoute.git',
-      featured: true
-    },
-
-    {
-      id: 3,
-      title: 'RuralSaathi',
-      category: 'Hackathon Project · 2nd Prize',
-      date: 'September 2026',
-      description:
-        'Built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
-      technologies: ['React', 'Node.js', 'Express', 'SQLite', 'Electron'],
-      github: 'https://github.com/harsh-k-117/RuralSaathi.git',
-      image: ruralSaathiDashboard,
-      imageAlt: 'Screenshot of the project',
+      image: ReRouteimg,
+      imageAlt: 'Screenshot of ReRoute',
       featured: true
     },
 
     {
       id: 4,
+      title: 'RuralSaathi',
+      category: 'Hackathon Project · 2nd Prize',
+      date: 'September 2026',
+      description:
+        'Built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
+      technologies: ['Express.js', 'SQLite', 'Electron', 'Vibe Coding'],
+      github: 'https://github.com/harsh-k-117/RuralSaathi.git',
+      image: ruralSaathiDashboard,
+      imageAlt: 'Screenshot of the RuralSaathi',
+      featured: true
+    },
+
+    {
+      id: 5,
       title: 'Travel Recommendation Website',
       category: 'Web Development',
       date: 'July 2026',
@@ -50,34 +81,41 @@ function Projects() {
       technologies: ['HTML', 'CSS', 'JavaScript', 'JSON'],
       github: 'https://github.com/harsh-k-117/Travel-Recommendations-website.git',
       liveDemo: 'https://harsh-k-117.github.io/Travel-Recommendations-website/',
-      featured: false
-    },
-
-    {
-      id: 5,
-      title: 'Fraud Netra',
-      category: 'Hackathon Project',
-      date: 'February 2026',
-      description:
-        'Built a web-based system to detect possible money muling using transaction data and graph-based analysis. Supports CSV uploads, transaction analysis, account risk scoring and interactive network graphs to identify suspicious patterns. Developed collaboratively using AI-assisted tools during a time-constrained hackathon.',
-      technologies: ['Python', 'Data Analysis', 'Graph Analysis', 'Visualisation'],
-      github: 'https://github.com/harsh-k-117/RIFT--2026.git',
+      image: TravelRec,
+      imageAlt: 'Travel recommendations',
       featured: false
     },
 
     {
       id: 6,
+      title: 'Fraud Netra',
+      category: 'Hackathon Project',
+      date: 'February 2026',
+      description:
+        'Built a web-based system to detect possible money muling using transaction data and graph-based analysis. Supports CSV uploads, transaction analysis, account risk scoring and interactive network graphs to identify suspicious patterns. Developed collaboratively using AI-assisted tools during a time-constrained hackathon.',
+      technologies: ['Python', 'Data Analysis', 'AI-Assisted coding', 'Visualisation'],
+      github: 'https://github.com/harsh-k-117/RIFT--2026.git',
+      liveDemo: 'https://rift2026-fraud-netra-dun.vercel.app/',
+      image: FraudNetra,
+      imageAlt: 'Screenshot of Fraud Netra',
+      featured: false
+    },
+
+    {
+      id: 7,
       title: 'Solar Tracking System',
       category: 'Hardware Project',
       date: 'April 2025',
       description:
         'Led a team to design and build a single-axis solar tracking system that adjusts panel orientation according to sunlight. Used LDR sensors to detect light intensity and controlled a DC motor through a microcontroller. Managed task distribution, system integration and testing, gaining practical experience in sensor-based automation and feedback control.',
       technologies: ['LDR Sensors', 'DC Motor', 'Microcontroller'],
+      image: SolarImg,
+      imageAlt: 'Solar tracking system',
       featured: false
     },
 
     {
-      id: 7,
+      id: 8,
       title: 'Shape Wizard',
       category: 'Web Development',
       date: 'December 2024',
@@ -85,28 +123,35 @@ function Projects() {
         'Built an interactive website for calculating the area of 2D shapes and volume of 3D objects. Users select a shape, enter dimensions and receive calculated results. Developed the interface using HTML and CSS, with JavaScript handling calculations and interactions.',
       technologies: ['HTML', 'CSS', 'JavaScript'],
       github: 'https://github.com/harsh-k-117/Shape-wizard.git',
+      liveDemo: 'https://harsh-k-117.github.io/Shape-wizard/',
+      image: ShapeWiz,
+      imageAlt: 'Shape Wizard',
       featured: false
     },
 
     {
-      id: 8,
+      id: 9,
       title: 'Geo Survey & Data Collection',
       category: 'Field Project',
       date: 'March 2024',
       description:
         'Conducted a demographic field survey by collecting household information related to income, education, family size, living conditions and assets. Organised and categorised the collected data to identify basic trends and patterns. Gained practical experience in field research, communication and data organisation.',
       technologies: ['Field Research', 'Data Collection', 'Documentation'],
+      image: GeoSurvey,
+      imageAlt: 'Geo Survey',
       featured: false
     },
 
     {
-      id: 9,
+      id: 10,
       title: 'Car Accident Sensing System',
       category: 'Hardware Project',
       date: 'August 2020',
       description:
         'Led a team to develop a prototype demonstrating accident detection and emergency alert mechanisms. Integrated a motion sensor to detect sudden impacts and trigger a buzzer-based alert. Recognised with the Most Innovative Project award at a science exhibition.',
       technologies: ['Motion Sensor', 'Electronics', 'Alert Systems'],
+      image: Accident,
+      imageAlt: 'Accident sensing system',
       featured: false
     }
   ];
@@ -114,7 +159,7 @@ function Projects() {
   return (
     <section id="projects" className="projects-section">
 
-      <p className="section-eyebrow">SELECTED WORK</p>
+      <p className="section-eyebrow">MY WORK SO FAR</p>
 
       <h2>Things I've Built</h2>
 
@@ -133,8 +178,8 @@ function Projects() {
             <div className="project-content">
 
               <div className="meta">
-                <span>{project.date}</span>
-                <span>{project.category}</span>
+                <span>{project.date} </span>
+                <span> | {project.category}</span>
               </div>  
 
               <h3>{project.title}</h3>
@@ -160,7 +205,7 @@ function Projects() {
                   </a>
                 )}               
               </div>   
-                                          
+
             </div>
 
             {project.image && (
