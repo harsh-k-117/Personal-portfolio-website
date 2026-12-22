@@ -168,7 +168,7 @@ function Projects() {
 
       <section className="featured-section" id="featured">
         <p className="section-eyebrow">05 / SELECTED WORK</p>
-        <h2>Featured Projects.</h2>
+        <h2>Featured <span className="title-accent">Projects.</span></h2>
 
         <div className="featured-projects">
           {projects
@@ -187,9 +187,9 @@ function Projects() {
         </div>
       </section>
 
-      <p className="section-eyebrow">MY WORK SO FAR</p>
+      <p className="section-eyebrow">06 / MY WORK SO FAR</p>
 
-      <h2>Things I've Built</h2>
+      <h2>Things I've <span className="title-accent">Built</span></h2>
 
       <p className="projects-intro">
         A collection of projects, experiments and ideas

@@ -1,7 +1,7 @@
 function Contact() {
   return (
     <section id="contact" className="contact-section">
-      <p className="section-eyebrow">GET IN TOUCH</p>
+      <p className="section-eyebrow">08 / GET IN TOUCH</p>
 
       <h2>Let's Connect.</h2>
 

@@ -218,6 +218,11 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+.title-accent {
+  color: var(--accent-primary);
+  font-style: italic;
+  font-weight: 400;
+}
 
 /* =================================
    5. ABOUT
@@ -834,31 +839,6 @@ a:focus-visible {
   border-color: var(--text-primary);
 }
 
-/* Resume preview */
-
-.resume-preview {
-  margin-top: 44px;
-}
-
-.resume-preview .resume-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  color: var(--accent-primary);
-  font-size: 0.86rem;
-  font-weight: 500;
-  border: 1px solid var(--accent-primary);
-  transition:
-    color 0.25s ease,
-    background 0.25s ease;
-}
-
-.resume-preview .resume-button:hover {
-  color: var(--bg-primary);
-  background: var(--accent-primary);
-}
-
 
 /* =================================
    9. CONTACT
@@ -920,8 +900,72 @@ a:focus-visible {
 
 
 /* =================================
-   11. RESPONSIVE DESIGN
+   SCROLLBAR
 ================================= */
+
+.scroll-rail {
+  position: fixed;
+  z-index: 90;
+  left: 28px;
+  top: 150px;
+  bottom: 55px;
+  width: 28px;
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.scroll-rail-track {
+  position: relative;
+  width: 1px;
+  height: 100%;
+  background: rgba(196, 168, 107, 0.22);
+}
+
+.scroll-rail-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  max-height: 100%;
+  background: var(--accent-primary);
+  transition: height 80ms linear;
+}
+
+.scroll-rail-progress::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 7px;
+  height: 7px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-primary);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-rail-label {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+  .scroll-rail {
+    display: none;
+  }
+}
 
 @media (max-width: 900px) {
   .project-card,

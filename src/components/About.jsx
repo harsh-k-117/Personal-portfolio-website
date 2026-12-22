@@ -8,7 +8,7 @@ function About() {
         <div className="about-content">
           <p className="section-eyebrow">03 / A LITTLE ABOUT ME</p>
 
-          <h2>Mostly curious and often caffeinated.</h2>
+          <h2>Mostly curious and often <span className="title-accent">caffeinated.</span></h2>
 
           <p className="about-description">
             I'm a B.Tech Third Year student who loves to find patterns, making sense of numbers, and using code to solve real problems.

@@ -20,9 +20,9 @@ function Skills() {
 
   return (
     <section id="skills" className="skills-section">
-      <p className="section-eyebrow">WHAT I WORK WITH</p>
+      <p className="section-eyebrow">04 / WHAT I WORK WITH</p>
 
-      <h2>Skills & Technologies</h2>
+      <h2>Skills & <span className="title-accent">Technologies</span></h2>
 
       <div className="skill-categories">
         {skillCategories.map((category, index) => (
