@@ -20,12 +20,13 @@ function Projects() {
       date: 'December 2026',
       description:
         'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
+      sdescription: 'private tracker',
       technologies: ['Claude code', 'Google Firebase'],
       github: 'https://github.com/harsh-k-117/The-daily.git',
       liveDemo: 'https://harsh-k-117.github.io/The-daily/',
       image: Daily,
       imageAlt: 'Daily habit tracker',
-      featured: false
+      featured: true
     },
 
     {
@@ -50,6 +51,7 @@ function Projects() {
       date: 'October 2026',
       description:
         'Built a delivery planning system that assigns deliveries to vehicles while respecting capacity and time windows. When disruptions occur, such as road closures, vehicle breakdowns or urgent deliveries, the system replans from the current state while preserving completed stops. Features route maps, vehicle timelines, delivery status tracking and a simulation clock. Developed a Python and FastAPI planning engine with an independent plan validator, alongside a React dashboard. Improved my understanding of route optimisation, validation and rapid team-based development during a 12-hour hackathon.',
+      sdescription: 'built a delivery planning system ',
       technologies: ['Python', 'FastAPI', 'React', 'AI-assisted coding'],
       github: 'https://github.com/harsh-k-117/ReRoute.git',
       image: ReRouteimg,
@@ -64,6 +66,7 @@ function Projects() {
       date: 'September 2026',
       description:
         'Built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
+      sdescription: 'won 2nd prize',
       technologies: ['Express.js', 'SQLite', 'Electron', 'Vibe Coding'],
       github: 'https://github.com/harsh-k-117/RuralSaathi.git',
       image: ruralSaathiDashboard,
@@ -157,7 +160,29 @@ function Projects() {
   ];
 
   return (
+
     <section id="projects" className="projects-section">
+
+      <section className="featured-section" id="featured">
+        <p className="section-eyebrow">05 / SELECTED WORK</p>
+        <h2>Featured Projects.</h2>
+
+        <div className="featured-projects">
+          {projects
+            .filter((project) => project.featured)
+            .map((project) => (
+              <article className="featured-card" key={project.title}>
+                <p className="project-meta">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p>{project.sdescription}</p>
+
+                <a href={`#${project.id}`}>
+                  View more ↗
+                </a>
+              </article>
+            ))}
+        </div>
+      </section>
 
       <p className="section-eyebrow">MY WORK SO FAR</p>
 

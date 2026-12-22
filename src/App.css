@@ -403,9 +403,33 @@ a:focus-visible {
 
 /* Featured projects use the same consistent layout */
 
-.project-card.featured {
-  grid-column: auto;
-  padding: 38px;
+.featured-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.featured-card {
+  padding: 28px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.featured-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.featured-card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent-primary);
+  border-bottom: 1px solid var(--accent-primary);
+}
+
+.project-card {
+  scroll-margin-top: 100px;
 }
 
 /* Left-hand content */
@@ -813,5 +837,11 @@ a:focus-visible {
 
   .skills {
     grid-column: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .featured-projects {
+    grid-template-columns: 1fr;
   }
 }
