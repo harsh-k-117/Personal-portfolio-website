@@ -39,13 +39,27 @@ function App() {
     <>
 
     <aside className="scroll-rail" aria-hidden="true">
-      <span className="scroll-rail-label">SCROLL</span>
-
-      <div className="scroll-rail-track">
-        <div
-          className="scroll-rail-progress"
-          style={{ height: `${scrollProgress}%` }}
+      <div className="scroll-rail-track" style={{ '--scroll-progress': `${scrollProgress}%` }}>
+        <span
+          className="scroll-rail-marker"
+          style={{ top: `${scrollProgress}%` }}
         />
+
+        {Array.from({ length: 101 }, (_, index) => (
+          <span
+            key={index}
+            className={`scroll-rail-tick ${
+              index % 10 === 0 ? 'is-major' : ''
+            }`}
+            style={{ top: `${index}%` }}
+          >
+            {index % 10 === 0 && (
+              <span className="scroll-rail-number">
+                {String(index).padStart(2, '0')}
+              </span>
+            )}
+          </span>
+        ))}
       </div>
     </aside>
 
