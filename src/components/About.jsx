@@ -6,7 +6,7 @@ function About() {
       <div className="about-layout">
 
         <div className="about-content">
-          <p className="section-eyebrow">A LITTLE ABOUT ME</p>
+          <p className="section-eyebrow">03 / A LITTLE ABOUT ME</p>
 
           <h2>Mostly curious and often caffeinated.</h2>
 

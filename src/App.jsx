@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import AskAI from './components/AskAI';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
@@ -14,6 +15,7 @@ function App() {
     <>
     <Navbar />
     <Hero />
+    <AskAI />
     <About />
     <Skills />
     <Projects />
