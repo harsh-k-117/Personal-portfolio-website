@@ -23,8 +23,8 @@ function Hero() {
       </h1>
 
       <p className="hero-description">
-        Still figuring a lot out; but having a good time working on data analysis,
-        DSA and software development with some serious amount of VibeCoding.
+        Still figuring out a lot- but having a good time working on data analysis,
+        DSA and software development with some serious amount of Vibe Coding.
       </p>
 
       <div className="hero-actions">

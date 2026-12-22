@@ -33,7 +33,7 @@ function AskAI() {
             <span className="control-green" />
           </div>
 
-          <span className="ai-window-title">HK / INTELLIGENCE</span>
+          <span className="ai-window-title">HK-INTELLIGENCE / PERSONALIZED RAG SYSTEM</span>
           <span className="ai-window-version">AI ASSISTANT CHATBOT</span>
         </div>
 
@@ -72,7 +72,7 @@ function AskAI() {
             <textarea
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
-              placeholder="Ask me anything about my work..."
+              placeholder="Ask me anything about this guy..."
               aria-label="Ask HK AI a question"
               rows={1}
             />
@@ -83,7 +83,7 @@ function AskAI() {
           </form>
 
           <p className="ai-input-note">
-            Responses will be powered by my portfolio knowledge base.
+            Responses will be powered by my portfolio knowledge base only. PS: It doesnt know about my clothing preferences.
           </p>
         </div>
 

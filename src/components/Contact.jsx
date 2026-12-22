@@ -8,7 +8,7 @@ function Contact() {
           <h2>Let's <span className="title-accent">Connect.</span></h2>
 
           <p className="contact-description">
-            Have an opportunity or a project idea?<br />
+            Have an opportunity, a project idea or a coffee recommendation?
             Feel free to reach out—or just stalk me professionally.
           </p>
         </div>

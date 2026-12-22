@@ -93,7 +93,7 @@ function Resume() {
       <div className="certificates-section">
         <div className="certificates-heading">
           <h3>Certificates & Training</h3>
-          <span>{certificates.length} Credentials</span>
+          <span>Pretentious PDFs</span>
         </div>
 
         <div className="certificates-grid">

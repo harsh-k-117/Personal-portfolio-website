@@ -1,6 +1,6 @@
+import { useState } from 'react';
 import Daily from '../assets/projects/the-daily/daily-img.png';
 import Portfolio from '../assets/projects/portfolio/portfolio-img.png';
-import { useState } from 'react';
 import ReRouteimg from '../assets/projects/reroute/ReRoute-image.jpg';
 import ruralSaathiDashboard from '../assets/projects/ruralsaathi/dashboard.png';
 import TravelRec from '../assets/projects/travelrec/travel-image.png';
