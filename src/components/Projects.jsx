@@ -20,7 +20,7 @@ function Projects() {
       date: 'December 2026',
       description:
         'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
-      sdescription: 'private tracker',
+      sdescription: 'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
       technologies: ['Claude code', 'Google Firebase'],
       github: 'https://github.com/harsh-k-117/The-daily.git',
       liveDemo: 'https://harsh-k-117.github.io/The-daily/',
@@ -51,12 +51,11 @@ function Projects() {
       date: 'October 2026',
       description:
         'Built a delivery planning system that assigns deliveries to vehicles while respecting capacity and time windows. When disruptions occur, such as road closures, vehicle breakdowns or urgent deliveries, the system replans from the current state while preserving completed stops. Features route maps, vehicle timelines, delivery status tracking and a simulation clock. Developed a Python and FastAPI planning engine with an independent plan validator, alongside a React dashboard. Improved my understanding of route optimisation, validation and rapid team-based development during a 12-hour hackathon.',
-      sdescription: 'built a delivery planning system ',
       technologies: ['Python', 'FastAPI', 'React', 'AI-assisted coding'],
       github: 'https://github.com/harsh-k-117/ReRoute.git',
       image: ReRouteimg,
       imageAlt: 'Screenshot of ReRoute',
-      featured: true
+      featured: false
     },
 
     {
@@ -66,7 +65,7 @@ function Projects() {
       date: 'September 2026',
       description:
         'Built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
-      sdescription: 'won 2nd prize',
+      sdescription: 'An offline-first village development planning tool with scenario testing and Hindi and Marathi support, winner of 2nd Prize at SCITECH VILLEGETHON 2026.',
       technologies: ['Express.js', 'SQLite', 'Electron', 'Vibe Coding'],
       github: 'https://github.com/harsh-k-117/RuralSaathi.git',
       image: ruralSaathiDashboard,
@@ -81,12 +80,13 @@ function Projects() {
       date: 'July 2026',
       description:
         'Built a travel recommendation website where users can search for countries or cities and explore recommendations from a JSON dataset, including beaches and temples. Integrated Google Maps links and implemented search functionality, DOM manipulation and dynamic data rendering. Designed a responsive interface with a glassmorphism-inspired visual style.',
+      sdescription: 'A glassmorphism-styled travel recommender powered by JSON data, covering countries, beaches and temples with Google Maps links.',
       technologies: ['HTML', 'CSS', 'JavaScript', 'JSON'],
       github: 'https://github.com/harsh-k-117/Travel-Recommendations-website.git',
       liveDemo: 'https://harsh-k-117.github.io/Travel-Recommendations-website/',
       image: TravelRec,
       imageAlt: 'Travel recommendations',
-      featured: false
+      featured: true
     },
 
     {
@@ -176,7 +176,7 @@ function Projects() {
                 <h3>{project.title}</h3>
                 <p>{project.sdescription}</p>
 
-                <a href={`#${project.id}`}>
+                <a href={`#project-${project.id}`}>
                   View more ↗
                 </a>
               </article>
@@ -197,7 +197,8 @@ function Projects() {
         {projects.map((project) => (
           <article 
           className={`project-card ${project.featured ? 'featured' : ''}`}
-          key={project.title}
+          id={`project-${project.id}`}
+          key={project.id}
           >
 
             <div className="project-content">
