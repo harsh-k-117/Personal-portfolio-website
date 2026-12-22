@@ -12,7 +12,7 @@ function Contact() {
 
       <div className="contact-links">
         <a href="mailto:kulkarniharsh117@gmail.com">
-          Email <span>↗</span>
+          Email ↗
         </a>
 
         <a
@@ -20,7 +20,7 @@ function Contact() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          LinkedIn <span>↗</span>
+          LinkedIn ↗
         </a>
 
         <a
@@ -28,7 +28,7 @@ function Contact() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          GitHub <span>↗</span>
+          GitHub ↗
         </a>
 
         <a
@@ -36,7 +36,7 @@ function Contact() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          LeetCode <span>↗</span>
+          LeetCode ↗
         </a>
       </div>
     </section>
