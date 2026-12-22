@@ -11,9 +11,9 @@ function About() {
           <h2>Mostly curious and often <span className="title-accent">caffeinated.</span></h2>
 
           <p className="about-description">
-            I'm a B.Tech Third Year student who loves to find patterns, making sense of numbers, and using code to solve real problems.
-            I'm also learning Web Development (as a side quest).
-
+            I'm a TY. B.Tech AI & Data Science student who loves to find patterns, making sense of numbers, and using code to solve real problems.
+            <br />
+            I'm learning Web Development (as a side quest).
             Outside academics, I'm a fan of Coffee and Energy-drinks.          
           </p>
         </div>

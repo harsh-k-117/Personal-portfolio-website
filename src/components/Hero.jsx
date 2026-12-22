@@ -15,7 +15,7 @@ function Hero() {
     <section className="hero">
 
       <p className="hero-eyebrow">
-        AI & DATA SCIENCE STUDENT
+        01 / INTRODUCTION
       </p>
 
       <h1>

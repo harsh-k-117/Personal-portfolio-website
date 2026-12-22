@@ -189,7 +189,7 @@ function Projects() {
 
       <p className="section-eyebrow">06 / MY WORK SO FAR</p>
 
-      <h2>Things I've <span className="title-accent">Built</span></h2>
+      <h2>Things I've <span className="title-accent">Built.</span></h2>
 
       <p className="projects-intro">
         A collection of projects, experiments and ideas
