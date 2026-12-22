@@ -4,7 +4,7 @@ import AskAI from './components/AskAI';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
-import Resume from './components/Resume';
+import Background from './components/Background';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -19,7 +19,7 @@ function App() {
     <About />
     <Skills />
     <Projects />
-    <Resume />
+    <Background />
     <Contact />
     <Footer />
     </>

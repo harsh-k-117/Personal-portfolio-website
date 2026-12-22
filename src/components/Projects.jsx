@@ -20,7 +20,7 @@ function Projects() {
       date: 'December 2026',
       description:
         'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
-      sdescription: 'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
+      sdescription: 'Vibe coding project with backend integration. Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
       technologies: ['Claude code', 'Google Firebase'],
       github: 'https://github.com/harsh-k-117/The-daily.git',
       liveDemo: 'https://harsh-k-117.github.io/The-daily/',
@@ -55,6 +55,7 @@ function Projects() {
       github: 'https://github.com/harsh-k-117/ReRoute.git',
       image: ReRouteimg,
       imageAlt: 'Screenshot of ReRoute',
+      pdf: '/certificates/vortexa.pdf',
       featured: false
     },
 
@@ -70,6 +71,7 @@ function Projects() {
       github: 'https://github.com/harsh-k-117/RuralSaathi.git',
       image: ruralSaathiDashboard,
       imageAlt: 'Screenshot of the RuralSaathi',
+      pdf: '/certificates/sci-tech.pdf',
       featured: true
     },
 
@@ -92,7 +94,7 @@ function Projects() {
     {
       id: 6,
       title: 'Fraud Netra',
-      category: 'Hackathon Project',
+      category: 'Hackathon Project · PW RIFT',
       date: 'February 2026',
       description:
         'Built a web-based system to detect possible money muling using transaction data and graph-based analysis. Supports CSV uploads, transaction analysis, account risk scoring and interactive network graphs to identify suspicious patterns. Developed collaboratively using AI-assisted tools during a time-constrained hackathon.',
@@ -101,6 +103,7 @@ function Projects() {
       liveDemo: 'https://rift2026-fraud-netra-dun.vercel.app/',
       image: FraudNetra,
       imageAlt: 'Screenshot of Fraud Netra',
+      pdf: '/certificates/fraud-netra.pdf',
       featured: false
     },
 
@@ -229,7 +232,14 @@ function Projects() {
                   <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
                     Live Demo ↗
                   </a>
-                )}               
+                )} 
+
+                {project.pdf && (
+                  <a href={project.pdf} target="_blank" rel="noopener noreferrer">
+                    Certificate ↗
+                  </a>
+                )}   
+
               </div>   
 
             </div>
