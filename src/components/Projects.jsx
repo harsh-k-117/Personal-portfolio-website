@@ -1,5 +1,6 @@
 import Daily from '../assets/projects/the-daily/daily-img.png';
 import Portfolio from '../assets/projects/portfolio/portfolio-img.png';
+import { useState } from 'react';
 import ReRouteimg from '../assets/projects/reroute/ReRoute-image.jpg';
 import ruralSaathiDashboard from '../assets/projects/ruralsaathi/dashboard.png';
 import TravelRec from '../assets/projects/travelrec/travel-image.png';
@@ -11,11 +12,12 @@ import Accident from '../assets/projects/accident-sensing/accident-img.png';
 
 
 function Projects() {
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const projects = [
 
     {
       id: 1,
-      title: 'Private Habit Tracker',
+      title: 'Daily Habit Tracker',
       category: 'Vibe Coding',
       date: 'December 2026',
       description:
@@ -35,7 +37,7 @@ function Projects() {
       category: 'Web Development',
       date: 'December 2026',
       description:
-        'My personal developer portfolio, built to showcase my projects, skills and learning journey. Currently evolving into a React-based website with plans to integrate an AI-powered portfolio assistant.',
+        'My personal portfolio, built with React and Vite, with an AI assistant that answers questions about my work.',
       technologies: ['React', 'JavaScript', 'CSS', 'Vite'],
       github: 'https://github.com/harsh-k-117/Personal-portfolio-website.git',
       liveDemo: 'https://harsh-k-117.github.io/Personal-portfolio-website/',
@@ -65,9 +67,9 @@ function Projects() {
       category: 'Hackathon Project · 2nd Prize',
       date: 'September 2026',
       description:
-        'Built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
+        'Our team built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. I Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
       sdescription: 'An offline-first village development planning tool with scenario testing and Hindi and Marathi support, winner of 2nd Prize at SCITECH VILLEGETHON 2026.',
-      technologies: ['Express.js', 'SQLite', 'Electron', 'Vibe Coding'],
+      technologies: ['Express.js', 'SQLite', 'Electron', 'Vibe Coding', 'React'],
       github: 'https://github.com/harsh-k-117/RuralSaathi.git',
       image: ruralSaathiDashboard,
       imageAlt: 'Screenshot of the RuralSaathi',
@@ -82,13 +84,12 @@ function Projects() {
       date: 'July 2026',
       description:
         'Built a travel recommendation website where users can search for countries or cities and explore recommendations from a JSON dataset, including beaches and temples. Integrated Google Maps links and implemented search functionality, DOM manipulation and dynamic data rendering. Designed a responsive interface with a glassmorphism-inspired visual style.',
-      sdescription: 'A glassmorphism-styled travel recommender powered by JSON data, covering countries, beaches and temples with Google Maps links.',
       technologies: ['HTML', 'CSS', 'JavaScript', 'JSON'],
       github: 'https://github.com/harsh-k-117/Travel-Recommendations-website.git',
       liveDemo: 'https://harsh-k-117.github.io/Travel-Recommendations-website/',
       image: TravelRec,
       imageAlt: 'Travel recommendations',
-      featured: true
+      featured: false
     },
 
     {
@@ -98,13 +99,14 @@ function Projects() {
       date: 'February 2026',
       description:
         'Built a web-based system to detect possible money muling using transaction data and graph-based analysis. Supports CSV uploads, transaction analysis, account risk scoring and interactive network graphs to identify suspicious patterns. Developed collaboratively using AI-assisted tools during a time-constrained hackathon.',
+      sdescription: 'first hackathon project  ',
       technologies: ['Python', 'Data Analysis', 'AI-Assisted coding', 'Visualisation'],
       github: 'https://github.com/harsh-k-117/RIFT--2026.git',
       liveDemo: 'https://rift2026-fraud-netra-dun.vercel.app/',
       image: FraudNetra,
       imageAlt: 'Screenshot of Fraud Netra',
       pdf: '/certificates/fraud-netra.pdf',
-      featured: false
+      featured: true
     },
 
     {
@@ -187,71 +189,79 @@ function Projects() {
         </div>
       </section>
 
-      <p className="section-eyebrow">06 / MY WORK SO FAR</p>
+      <div className="projects-work">
+        <p className="section-eyebrow">06 / MY WORK SO FAR</p>
 
-      <h2>Things I've <span className="title-accent">Built.</span></h2>
+        <h2>Things I've <span className="title-accent">Built.</span></h2>
 
-      <p className="projects-intro">
-        A collection of projects, experiments and ideas
-        I've worked on along the way.
-      </p>
+        <p className="projects-intro">
+          A collection of projects, experiments and ideas
+          I've worked on along the way.
+        </p>
 
-      <div className="projects">
-        {projects.map((project) => (
-          <article 
-          className={`project-card ${project.featured ? 'featured' : ''}`}
-          id={`project-${project.id}`}
-          key={project.id}
-          >
+        <div className="projects">
+          {(showAllProjects ? projects : projects.slice(0, 5)).map((project) => (
+            <article
+              className={`project-card ${project.featured ? 'featured' : ''}`}
+              id={`project-${project.id}`}
+              key={project.id}
+            >
+              <div className="project-content">
+                <div className="meta">
+                  <span>{project.date} </span>
+                  <span>| {project.category}</span>
+                </div>
 
-            <div className="project-content">
+                <h3>{project.title}</h3>
 
-              <div className="meta">
-                <span>{project.date} </span>
-                <span> | {project.category}</span>
-              </div>  
+                <p>{project.description}</p>
 
-              <h3>{project.title}</h3>
+                <div className="project-technologies">
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
 
-              <p>{project.description}</p>
+                <div className="project-links">
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                      View on Github ↗
+                    </a>
+                  )}
 
-              <div className="project-technologies">
-                {project.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
+                  {project.liveDemo && (
+                    <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
+                      Live Demo ↗
+                    </a>
+                  )}
+
+                  {project.pdf && (
+                    <a href={project.pdf} target="_blank" rel="noopener noreferrer">
+                      Certificate ↗
+                    </a>
+                  )}
+                </div>
               </div>
 
-              <div className="project-links">
-                {project.github && (
-                  <a href={project.github} target="_blank" rel="noopener noreferrer">
-                    View on Github ↗
-                  </a>
-                )}
+              {project.image && (
+                <figure className="project-image">
+                  <img src={project.image} alt={project.imageAlt} />
+                </figure>
+              )}
+            </article>
+          ))}
+        </div>
 
-                {project.liveDemo && (
-                  <a href={project.liveDemo} target="_blank" rel="noopener noreferrer">
-                    Live Demo ↗
-                  </a>
-                )} 
-
-                {project.pdf && (
-                  <a href={project.pdf} target="_blank" rel="noopener noreferrer">
-                    Certificate ↗
-                  </a>
-                )}   
-
-              </div>   
-
-            </div>
-
-            {project.image && (
-              <figure className="project-image">
-                <img src={project.image} alt={project.imageAlt} />
-              </figure>
-            )}
-
-          </article>
-        ))}
+        {projects.length > 5 && (
+          <button
+            type="button"
+            className="projects-toggle"
+            onClick={() => setShowAllProjects((current) => !current)}
+          >
+            {showAllProjects ? 'View Less' : 'View More'}
+            <span aria-hidden="true">{showAllProjects ? '↑' : '↓'}</span>
+          </button>
+        )}
       </div>
 
     </section>

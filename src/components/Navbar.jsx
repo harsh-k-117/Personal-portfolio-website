@@ -10,7 +10,8 @@ function Navbar() {
         ['About', '#about'],
         ['Skills', '#skills'],
         ['Projects', '#projects'],
-        ['Background', '#resume'],
+        ['Background', '#background'],
+        ['Resume', '#resume'],
         ['Contact', '#contact'],
     ];
 

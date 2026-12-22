@@ -10,7 +10,11 @@ function Skills() {
     },
     {
       title: 'TECHNICAL AREAS',
-      skills: ['DSA', 'Prompt Engineering', 'Vibe Coding', 'Full-stack Web Development']
+      skills: ['DSA', 'SQL', 'Full-stack Web Development']
+    },
+    {
+      title: 'ARTIFICIAL INTELLIGENCE',
+      skills: ['Prompt Engineering', 'Vibe Coding', 'Claude Code', 'Codex']
     },
     {
       title: 'OTHER',

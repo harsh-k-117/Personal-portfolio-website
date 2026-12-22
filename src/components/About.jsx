@@ -11,10 +11,10 @@ function About() {
           <h2>Mostly curious and often <span className="title-accent">caffeinated.</span></h2>
 
           <p className="about-description">
-            I'm a TY. B.Tech AI & Data Science student who loves to find patterns, making sense of numbers, and using code to solve real problems.
+            I'm a T.Y. B.Tech AI & Data Science student who loves to find patterns, making sense of numbers, and using code to solve real problems.
             <br />
             I'm learning Web Development (as a side quest).
-            Outside academics, I'm a fan of Coffee and Energy-drinks.          
+            Outside academics, you'll find me comparing coffee roast profiles and trying new energy drinks.       
           </p>
         </div>
 

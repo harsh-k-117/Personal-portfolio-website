@@ -13,7 +13,7 @@ function Resume() {
       grade: '12th Boards: 70%',
     },
     {
-      qualification: 'Secondary Education',
+      qualification: 'School (upto 10th)',
       institution: 'Bharatiya Vidya Bhavan (BVB)',
       period: 'Jul 2009 – Apr 2022',
       grade: '10th Boards: 84.6%',
@@ -45,7 +45,7 @@ function Resume() {
       pdf: '/certificates/cpp-training.pdf',
     },
     {
-      title: 'Python 3.4.3 Training',
+      title: 'Python Training',
       issuer: 'Spoken Tutorial · IIT Bombay',
       date: 'Dec 2024',
       skills: 'Python',
@@ -61,7 +61,8 @@ function Resume() {
   ];
 
   return (
-    <section id="resume" className="resume-section">
+    <>
+    <section id="background" className="background-section">
       <p className="section-eyebrow">07 / BACKGROUND</p>
       <h2>Education</h2>
 
@@ -143,18 +144,23 @@ function Resume() {
           ))}
         </div>
       </div>
+    </section>
 
+    <section id="resume" className="resume-section">
       <div className="resume-preview">
+        <p className="resume-section-eyebrow">08 / RESUME</p>
+        <h2>The short <span className="title-accent">version.</span></h2>
         <a
           href="/resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="resume-button"
         >
-          View Full Resume ↗
+          View My Resume ↗
         </a>
       </div>
     </section>
+    </>
   );
 }
 

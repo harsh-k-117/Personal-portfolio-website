@@ -6,12 +6,10 @@
   /* Backgrounds */
   --bg-primary: #0d1110;
   --bg-secondary: #141a19;
-  --bg-card: var(--bg-secondary);
 
   /* Accent colours */
   --accent-primary: #c4a86b;
   --accent-hover: #d6bc80;
-  --accent-muted: rgba(196, 168, 107, 0.12);
 
   /* Text */
   --text-primary: #e9e5d8;
@@ -23,7 +21,7 @@
 
   /* Layout */
   --content-width: 1100px;
-  --section-spacing: 110px;
+  --section-spacing: 82.5px;
 
   /* Effects */
   --transition: all 0.3s ease;
@@ -110,25 +108,4 @@ a {
 ::selection {
   background: var(--accent-primary);
   color: var(--bg-primary);
-}
-
-/* ==============================
-   7. SCROLLBAR
-================================ */
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
 }
