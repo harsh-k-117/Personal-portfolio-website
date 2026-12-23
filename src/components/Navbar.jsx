@@ -12,6 +12,7 @@ function Navbar() {
         ['Projects', '#projects'],
         ['Background', '#background'],
         ['Resume', '#resume'],
+        ['Interests', '#hobbies'],
         ['Contact', '#contact'],
     ];
 

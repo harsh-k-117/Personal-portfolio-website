@@ -81,7 +81,7 @@ section p {
   display: flex;
   align-items: center;
   justify-self: center;
-  gap: 30px;
+  gap: 24px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1331,8 +1331,178 @@ a:focus-visible {
 }
 
 
+
+
+
 /* =================================
-   10. CONTACT
+   HOBBIES & INTERESTS — TERMINAL
+================================= */
+
+.hobbies-section {
+  width: min(var(--content-width), calc(100% - 50px));
+  margin: 0 auto;
+  padding: 55px 0;
+}
+
+.terminal-window {
+  overflow: hidden;
+  background: #090c0b;
+  border: 1px solid #303936;
+  border-radius: 8px;
+}
+
+.terminal-titlebar {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #101513;
+  border-bottom: 1px solid #242d29;
+}
+
+.terminal-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.terminal-controls span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-controls span:nth-child(1) {
+  background: #ff5f57;
+}
+
+.terminal-controls span:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-controls span:nth-child(3) {
+  background: #28c840;
+}
+
+.terminal-title {
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.terminal-content {
+  padding: 36px;
+}
+
+.terminal-command,
+.terminal-prompt {
+  color: var(--text-secondary);
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.terminal-command span,
+.terminal-prompt span:first-child {
+  color: var(--accent-primary);
+}
+
+.terminal-content h2 {
+  margin: 28px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(2.3rem, 5vw, 3.2rem);
+  font-weight: 400;
+}
+
+.terminal-intro {
+  max-width: 600px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.terminal-output {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 34px 0;
+  padding-top: 28px;
+  border-top: 1px solid #242d29;
+}
+
+.interest-entry {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.interest-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.interest-number {
+  color: var(--accent-primary);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.interest-category {
+  color: var(--text-secondary);
+  font-family: monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.7px;
+}
+
+.interest-text {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+.terminal-cursor {
+  animation: terminal-blink 1s steps(2, start) infinite;
+}
+
+@keyframes terminal-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .hobbies-section {
+    width: calc(100% - 32px);
+    padding: 35px 0;
+  }
+
+  .terminal-content {
+    padding: 24px 18px;
+  }
+
+  .interest-entry {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .terminal-output {
+    gap: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-cursor {
+    animation: none;
+  }
+}
+
+
+/* =================================
+   11. CONTACT
 ================================= */
 
 .contact-section {
@@ -1419,7 +1589,7 @@ a:focus-visible {
 
 
 /* =================================
-   11. FOOTER
+   12. FOOTER
 ================================= */
 
 .footer {
@@ -1438,7 +1608,7 @@ a:focus-visible {
 
 
 /* =================================
-   12. SCROLL RULER
+   13. SCROLL RULER
 ================================= */
 
 .scroll-rail {

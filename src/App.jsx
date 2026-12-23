@@ -6,6 +6,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Background from './components/Background';
+import Hobbies from './components/Hobbies';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -70,6 +71,7 @@ function App() {
     <Skills />
     <Projects />
     <Background />
+    <Hobbies />
     <Contact />
     <Footer />
     </>
