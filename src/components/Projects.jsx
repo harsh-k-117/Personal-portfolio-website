@@ -10,6 +10,34 @@ import ShapeWiz from '../assets/projects/shapewiz/shapes.png';
 import GeoSurvey from '../assets/projects/geo-survey/geo-img.png';
 import Accident from '../assets/projects/accident-sensing/accident-img.png';
 
+function ProjectDescription({ description, projectTitle, projectId }) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div className="project-description">
+      <p
+        id={`project-description-${projectId}`}
+        className={`project-description-text ${
+          expanded ? 'is-expanded' : 'is-collapsed'
+        }`}
+      >
+        {description}
+      </p>
+
+      <button
+        type="button"
+        className="project-description-toggle"
+        aria-expanded={expanded}
+        aria-controls={`project-description-${projectId}`}
+        aria-label={`${expanded ? 'Collapse' : 'Expand'} description for ${projectTitle}`}
+        onClick={() => setExpanded((current) => !current)}
+      >
+        <span>{expanded ? 'View less' : 'View more'}</span>
+        <span aria-hidden="true">{expanded ? '↑' : '↓'}</span>
+      </button>
+    </div>
+  );
+}
 
 function Projects() {
   const [showAllProjects, setShowAllProjects] = useState(false);
@@ -180,7 +208,7 @@ function Projects() {
                 <p className="project-meta">{project.category}</p>
                 <h3>{project.title}</h3>
 
-                <p><br />{project.sdescription}</p>
+                <p>{project.sdescription}</p>
 
                 <a href={`#project-${project.id}`}>
                   View more ↗
@@ -208,14 +236,18 @@ function Projects() {
               key={project.id}
             >
               <div className="project-content">
-                <div className="meta">
+                <div className="project-meta">
                   <span>{project.date} </span>
                   <span>| {project.category}</span>
                 </div>
 
                 <h3>{project.title}</h3>
 
-                <p>{project.description}</p>
+                <ProjectDescription
+                  description={project.description}
+                  projectTitle={project.title}
+                  projectId={project.id}
+                />
 
                 <div className="project-technologies">
                   {project.technologies.map((technology) => (
