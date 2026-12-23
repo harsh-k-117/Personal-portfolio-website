@@ -77,7 +77,7 @@ function Hobbies() {
           </div>
           <p className="terminal-prompt">
             <span>harsh@portfolio</span>:~$ also, that was totally unnecessary.<br />
-            bash: command not found
+            bash: command not found... `[exit] connection closed.
           </p>
             
           <p className="terminal-prompt">
