@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import HeroDotGrid from './components/HeroDotGrid';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AskAI from './components/AskAI';
@@ -63,17 +64,20 @@ function App() {
         ))}
       </div>
     </aside>
-
+    
+    <HeroDotGrid />
     <Navbar />
-    <Hero />
-    <AskAI />
-    <About />
-    <Skills />
-    <Projects />
-    <Background />
-    <Hobbies />
-    <Contact />
-    <Footer />
+    <main className="app-content">
+      <Hero />
+      <AskAI />
+      <About />
+      <Skills />
+      <Projects />
+      <Background />
+      <Hobbies />
+      <Contact />
+      <Footer />
+    </main>
     </>
   );
 }
