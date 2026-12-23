@@ -18,11 +18,11 @@ function Projects() {
     {
       id: 1,
       title: 'Daily Habit Tracker',
-      category: 'Vibe Coding',
+      category: 'Vibe Coding · Backend Integration',
       date: 'December 2026',
       description:
         'Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
-      sdescription: 'Vibe coding project with backend integration. Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics.',
+      sdescription: ' A Vibe coding project with backend integration. The Daily is an open source habit tracker with streaks, a focus timer, weekly reviews and detailed analytics. In development...',
       technologies: ['Claude code', 'Google Firebase'],
       github: 'https://github.com/harsh-k-117/The-daily.git',
       liveDemo: 'https://harsh-k-117.github.io/The-daily/',
@@ -68,7 +68,7 @@ function Projects() {
       date: 'September 2026',
       description:
         'Our team built a planning tool that helps villages make informed development decisions using local data. Tracks household finances, crop risks, village resources and skills, and evaluates the feasibility of development projects. Includes scenario testing and support for Hindi and Marathi. Developed as an offline-first desktop application to support areas with limited internet connectivity. I Contributed to the React frontend, documentation and GitHub repository. Won 2nd Prize at SCITECH VILLEGETHON 2026, organised by NSS, AISSMS College of Engineering, Pune.',
-      sdescription: 'An offline-first village development planning tool with scenario testing and Hindi and Marathi support, winner of 2nd Prize at SCITECH VILLEGETHON 2026.',
+      sdescription: 'An offline-first village development planning tool with scenario testing and Hindi and Marathi support, winner of 2nd Prize at SCITECH VILLEGETHON URJA 2026.',
       technologies: ['Express.js', 'SQLite', 'Electron', 'Vibe Coding', 'React'],
       github: 'https://github.com/harsh-k-117/RuralSaathi.git',
       image: ruralSaathiDashboard,
@@ -99,7 +99,7 @@ function Projects() {
       date: 'February 2026',
       description:
         'Built a web-based system to detect possible money muling using transaction data and graph-based analysis. Supports CSV uploads, transaction analysis, account risk scoring and interactive network graphs to identify suspicious patterns. Developed collaboratively using AI-assisted tools during a time-constrained hackathon.',
-      sdescription: 'first hackathon project  ',
+      sdescription: 'Spot money mules in CSV logs. A small hackathon web app that uses risk scores and network graphs to flag suspicious patterns, built with AI-assisted tools.',
       technologies: ['Python', 'Data Analysis', 'AI-Assisted coding', 'Visualisation'],
       github: 'https://github.com/harsh-k-117/RIFT--2026.git',
       liveDemo: 'https://rift2026-fraud-netra-dun.vercel.app/',
@@ -179,7 +179,8 @@ function Projects() {
               <article className="featured-card" key={project.title}>
                 <p className="project-meta">{project.category}</p>
                 <h3>{project.title}</h3>
-                <p>{project.sdescription}</p>
+
+                <p><br />{project.sdescription}</p>
 
                 <a href={`#project-${project.id}`}>
                   View more ↗

@@ -758,7 +758,6 @@ a:focus-visible {
 .projects-work {
   margin-top: 0;
   padding-top: var(--section-spacing);
-  border-top: 1px solid var(--border-color);
 }
 
 .projects {
@@ -803,6 +802,8 @@ a:focus-visible {
 }
 
 .featured-card {
+  display: flex;
+  flex-direction: column;
   padding: 28px;
   border-radius: 6px;
   border: 1px solid var(--border-color);
@@ -817,7 +818,9 @@ a:focus-visible {
 
 .featured-card a {
   display: inline-block;
-  margin-top: 20px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 20px;
   color: var(--accent-primary);
   border-bottom: 1px solid var(--accent-primary);
 }

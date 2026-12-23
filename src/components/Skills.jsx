@@ -6,7 +6,7 @@ function Skills() {
     },
     {
       title: 'FRAMEWORKS & TOOLS',
-      skills: ['React', 'Node', 'Git', 'GitHub']
+      skills: ['React', 'Node.js', 'Git', 'GitHub', 'GitHub Pages']
     },
     {
       title: 'TECHNICAL AREAS',
