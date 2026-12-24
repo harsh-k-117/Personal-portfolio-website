@@ -35,6 +35,10 @@ section p {
     --space-7: 48px;
   }
 
+  html {
+    font-size: 90%;
+  }
+
   section {
     width: calc(100% - (var(--mobile-gutter) * 2));
     max-width: 100%;
@@ -94,6 +98,12 @@ section p {
 
   .scroll-rail {
     display: none;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .scroll-rail {
+    display: block;
   }
 }
 
@@ -207,12 +217,19 @@ section p {
 @media (max-width: 1000px) {
   .navbar {
     grid-template-columns: 1fr auto;
-    min-height: 64px;
+    min-height: 44px;
     padding-inline: var(--mobile-gutter, 16px);
   }
 
   .navbar-brand {
     min-height: 44px;
+    gap: 8px;
+    font-size: 1.15rem;
+  }
+
+  .navbar-brand-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .navbar-status {
@@ -223,13 +240,17 @@ section p {
     display: inline-flex;
     justify-self: end;
     align-items: center;
+    width: auto;
+    min-width: 58px;
     min-height: 44px;
-    padding: 8px 10px;
+    padding: 6px 8px;
     background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
+    border: 1px solid rgba(196, 168, 107, 0.42);
+    border-radius: 3px;
     color: var(--text-primary);
-    font: inherit;
+    font-family: monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.4px;
     cursor: pointer;
   }
 
@@ -265,20 +286,29 @@ section p {
     display: block;
     width: 100%;
     min-height: 44px;
-    padding: 10px 0;
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    line-height: 1.35;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .navbar-links li:last-child a {
+    border-bottom: 0;
   }
 }
 
 @media (max-width: 480px) {
   .navbar-brand {
     gap: 8px;
-    font-size: 1.35rem;
+    font-size: 1.05rem;
     min-height: 44px;
   }
 
   .navbar-brand-icon {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
   }
 }
 
@@ -323,6 +353,15 @@ section p {
 .hero h1 span {
   color: var(--accent-primary);
   font-style: italic;
+}
+
+.hero h1 .hero-first-name {
+  color: var(--text-primary);
+  font-style: normal;
+}
+
+.hero h1 .hero-last-name {
+  margin-left: 0.12em;
 }
 
 .hero-description {
@@ -404,8 +443,8 @@ section p {
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 60svh;
-    padding: 72px 0 var(--mobile-section-space);
+    min-height: 50svh;
+    padding: 48px 0 var(--mobile-section-space);
   }
 
   .hero-eyebrow {
@@ -415,7 +454,7 @@ section p {
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 12.5vw, 3.6rem);
+    font-size: clamp(3.25rem, 12.5vw, 3.8rem);
     line-height: 0.98;
     margin-bottom: 24px;
   }
@@ -425,38 +464,51 @@ section p {
     display: block;
   }
 
+  .hero-first-name {
+    color: var(--text-primary);
+  }
+
+  .hero-last-name {
+    margin-left: 0;
+  }
+
   .hero-description {
-    max-width: 100%;
+    max-width: 42ch;
     font-size: 0.9375rem;
     line-height: 1.6;
   }
 
   .hero-actions {
     width: 100%;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 16px;
   }
 
   .hero-actions button {
+    width: auto;
     min-height: 44px;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    min-height: 58svh;
+    min-height: 52svh;
   }
 
   .hero h1 {
-    font-size: clamp(3rem, 13vw, 3.6rem);
+    font-size: clamp(3.25rem, 16vw, 3.75rem);
   }
 
   .hero-actions {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-2);
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
   }
 
   .hero-actions button {
-    width: 100%;
+    width: auto;
     min-height: 44px;
   }
 }
@@ -720,6 +772,7 @@ section p {
   .ai-input-form textarea {
     font-size: 16px;
     line-height: 1.4;
+    min-height: 64px;
   }
 }
 
@@ -737,7 +790,7 @@ section p {
   }
 
   .ai-input-form textarea {
-    min-height: 44px;
+    min-height: 72px;
     padding: 10px;
   }
 
@@ -831,7 +884,8 @@ a:focus-visible {
 
 @media (max-width: 768px) {
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(180px, 0.75fr);
+    align-items: center;
     gap: 24px;
   }
 
@@ -847,14 +901,36 @@ a:focus-visible {
   }
 
   .about-image {
-    max-width: 220px;
-    justify-self: center;
+    width: 100%;
+    max-width: 260px;
+    max-height: 260px;
+    justify-self: end;
+    align-self: center;
   }
 }
 
 @media (max-width: 480px) {
+  .about-layout {
+    position: relative;
+    display: block;
+  }
+
+  .about h2 {
+    max-width: calc(100% - 112px);
+    min-height: 96px;
+    margin-bottom: 18px;
+    font-size: clamp(1.9rem, 8.5vw, 2.2rem);
+  }
+
   .about-image {
-    max-width: 200px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 96px;
+    max-width: 96px;
+    height: 96px;
+    max-height: 96px;
+    border-radius: 8px;
   }
 }
 
@@ -1232,6 +1308,10 @@ a:focus-visible {
 }
 
 @media (max-width: 900px) {
+  .featured-projects {
+    grid-template-columns: 1fr;
+  }
+
   .project-card {
     grid-template-columns: minmax(0, 1fr) minmax(220px, 0.85fr);
     gap: 26px;
@@ -1329,6 +1409,7 @@ a:focus-visible {
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
   }
 
   .project-description-text.is-expanded {
@@ -1679,6 +1760,10 @@ a:focus-visible {
     margin-bottom: var(--space-5);
   }
 
+  .certificates-section {
+    margin-top: 64px;
+  }
+
   .education-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -1701,6 +1786,12 @@ a:focus-visible {
   .certificate-links a {
     min-height: 44px;
     align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .certificates-section {
+    margin-top: 56px;
   }
 }
 
@@ -1950,6 +2041,10 @@ a:focus-visible {
   .hobbies-section {
     width: calc(100% - (var(--mobile-gutter) * 2));
     padding: var(--mobile-section-space) 0;
+  }
+
+  .hobbies-section > .section-eyebrow {
+    display: block;
   }
 
   .terminal-content {
@@ -2220,9 +2315,10 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* Mobile: show a slim progress line instead. */
-@media (max-width: 768px) {
+/* Phone: show a slim progress line instead. */
+@media (max-width: 480px) {
   .scroll-rail {
+    display: block;
     top: 0;
     bottom: auto;
     left: 0;
