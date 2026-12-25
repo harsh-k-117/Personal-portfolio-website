@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Daily from '../assets/projects/the-daily/daily-img.png';
 import Portfolio from '../assets/projects/portfolio/portfolio-img.png';
 import ReRouteimg from '../assets/projects/reroute/ReRoute-image.jpg';
@@ -9,6 +9,30 @@ import SolarImg from '../assets/projects/solar/solar-tracking.jpg';
 import ShapeWiz from '../assets/projects/shapewiz/shapes.png';
 import GeoSurvey from '../assets/projects/geo-survey/geo-img.png';
 import Accident from '../assets/projects/accident-sensing/accident-img.png';
+
+const hiddenProjectImages = [
+  FraudNetra,
+  SolarImg,
+  ShapeWiz,
+  GeoSurvey,
+  Accident,
+];
+
+function ProjectImage({ src, alt }) {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <img
+      className={loaded ? 'is-loaded' : ''}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+      onLoad={() => setLoaded(true)}
+    />
+  );
+}
 
 function ProjectDescription({ description, projectTitle, projectId }) {
   const [expanded, setExpanded] = useState(false);
@@ -58,6 +82,37 @@ function Projects() {
       });
     });
   };
+
+  const handleProjectsToggle = (event) => {
+    if (!showAllProjects) {
+      setShowAllProjects(true);
+      return;
+    }
+
+    setShowAllProjects(false);
+
+    const toggleButton = event.currentTarget;
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        if (window.location.hash.startsWith('#project-')) {
+          window.history.replaceState(null, '', '#projects');
+        }
+
+        toggleButton.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
+    });
+  };
+
+  useEffect(() => {
+    hiddenProjectImages.forEach((source) => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = source;
+    });
+  }, []);
 
   // Project data stays component-local so cards, links, and expand/collapse behavior share one source.
   const projects = [
@@ -300,7 +355,10 @@ function Projects() {
 
               {project.image && (
                 <figure className="project-image">
-                  <img src={project.image} alt={project.imageAlt} />
+                  <ProjectImage
+                    src={project.image}
+                    alt={project.imageAlt}
+                  />
                 </figure>
               )}
             </article>
@@ -311,7 +369,7 @@ function Projects() {
           <button
             type="button"
             className="projects-toggle"
-            onClick={() => setShowAllProjects((current) => !current)}
+            onClick={handleProjectsToggle}
           >
             {showAllProjects ? 'View Less' : 'View More'}
             <span aria-hidden="true">{showAllProjects ? '↑' : '↓'}</span>

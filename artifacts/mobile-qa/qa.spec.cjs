@@ -109,6 +109,33 @@ test.describe('portfolio mobile QA', () => {
     await expect(page).toHaveURL(/#project-6$/);
   });
 
+  test('view less returns to the projects toggle position', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
+
+    await page.locator('.projects-section').scrollIntoViewIfNeeded();
+    const toggle = page.locator('.projects-toggle');
+
+    await toggle.click();
+    await expect(toggle).toContainText('View Less');
+
+    await toggle.click();
+    await expect(toggle).toContainText('View More');
+
+    await page.waitForTimeout(700);
+    const toggleRect = await toggle.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return {
+        top: rect.top,
+        bottom: rect.bottom,
+        viewportHeight: window.innerHeight,
+      };
+    });
+
+    expect(toggleRect.top).toBeGreaterThanOrEqual(0);
+    expect(toggleRect.bottom).toBeLessThanOrEqual(toggleRect.viewportHeight);
+  });
+
   test('mobile menu opens and closes', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
