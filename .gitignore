@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Browser test output
+test-results/
+playwright-report/
+coverage/
+screenshots/
+
+# OS-specific files
+Thumbs.db
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

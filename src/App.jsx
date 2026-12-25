@@ -15,25 +15,38 @@ import './App.css';
 
 function App() {
 
+  // Scroll progress is shared with the fixed ruler without triggering layout work.
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
+    let animationFrame = 0;
+
     const updateProgress = () => {
-      const scrollRange =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
+      if (animationFrame) return;
 
-      const progress = scrollRange > 0
-        ? (window.scrollY / scrollRange) * 100
-        : 0;
+      animationFrame = window.requestAnimationFrame(() => {
+        const scrollRange =
+          document.documentElement.scrollHeight -
+          document.documentElement.clientHeight;
 
-      setScrollProgress(progress);
+        const progress = scrollRange > 0
+          ? (window.scrollY / scrollRange) * 100
+          : 0;
+
+        setScrollProgress(progress);
+        animationFrame = 0;
+      });
     };
 
     updateProgress();
-    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
 
-    return () => window.removeEventListener('scroll', updateProgress);
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+      window.cancelAnimationFrame(animationFrame);
+    };
   }, []);
 
   return (

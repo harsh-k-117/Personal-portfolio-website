@@ -1,5 +1,6 @@
 
 function Hobbies() {
+  // Interest entries are rendered inside the terminal-style presentation as numbered rows.
   const interests = [
     {
       number: '01',

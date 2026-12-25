@@ -1,4 +1,5 @@
 function Resume() {
+  // Education and certificate data drives the shared background timeline and card grids.
   const education = [
     {
       qualification: 'B.Tech – AI & Data Science',

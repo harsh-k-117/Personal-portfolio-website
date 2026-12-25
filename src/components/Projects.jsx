@@ -41,6 +41,25 @@ function ProjectDescription({ description, projectTitle, projectId }) {
 
 function Projects() {
   const [showAllProjects, setShowAllProjects] = useState(false);
+
+  // Featured-card links can point to projects hidden behind "View More".
+  // Expand the list first, then scroll to the corresponding project card.
+  const handleFeaturedProjectClick = (event, projectId) => {
+    event.preventDefault();
+    setShowAllProjects(true);
+
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        const projectCard = document.getElementById(`project-${projectId}`);
+        if (!projectCard) return;
+
+        window.history.replaceState(null, '', `#project-${projectId}`);
+        projectCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  };
+
+  // Project data stays component-local so cards, links, and expand/collapse behavior share one source.
   const projects = [
 
     {
@@ -210,7 +229,10 @@ function Projects() {
 
                 <p>{project.sdescription}</p>
 
-                <a href={`#project-${project.id}`}>
+                <a
+                  href={`#project-${project.id}`}
+                  onClick={(event) => handleFeaturedProjectClick(event, project.id)}
+                >
                   View more ↗
                 </a>
               </article>

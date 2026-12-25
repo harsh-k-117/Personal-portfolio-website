@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test:responsive": "playwright test --config artifacts/mobile-qa/playwright.config.cjs",
     "preview": "vite preview"
   },
   "dependencies": {

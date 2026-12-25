@@ -14,7 +14,7 @@ test.describe('portfolio mobile QA', () => {
   for (const profile of profiles) {
     test(`viewport ${profile.name}px`, async ({ page }) => {
       await page.setViewportSize({ width: profile.width, height: profile.height });
-      await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
+      await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
 
       const layout = await page.evaluate(() => {
         const root = document.documentElement;
@@ -57,16 +57,12 @@ test.describe('portfolio mobile QA', () => {
       expect(layout.overflowingImages).toBe(0);
       expect(layout.overflowText).toEqual([]);
 
-      await page.screenshot({
-        path: `artifacts/mobile-qa/final-${profile.name}-full.png`,
-        fullPage: true,
-      });
     });
   }
 
   test('project descriptions expand independently', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
     await page.locator('.projects-section').scrollIntoViewIfNeeded();
 
     const first = page.locator('.project-description-toggle').nth(0);
@@ -90,24 +86,32 @@ test.describe('portfolio mobile QA', () => {
     await expect(first).toHaveAttribute('aria-expanded', 'true');
     await expect(third).toHaveAttribute('aria-expanded', 'true');
 
-    await page.screenshot({
-      path: 'artifacts/mobile-qa/final-360-projects-expanded.png',
-      fullPage: false,
-    });
 
     await first.click();
     await expect(first).toHaveAttribute('aria-expanded', 'false');
     await expect(third).toHaveAttribute('aria-expanded', 'true');
 
-    await page.screenshot({
-      path: 'artifacts/mobile-qa/final-360-projects-collapsed.png',
-      fullPage: false,
-    });
+  });
+
+  test('featured project link expands hidden project and scrolls to it', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
+
+    const featuredCard = page
+      .locator('.featured-card')
+      .filter({ has: page.getByRole('heading', { name: 'Fraud Netra' }) });
+
+    await featuredCard.scrollIntoViewIfNeeded();
+    await featuredCard.getByRole('link', { name: 'View more' }).click();
+
+    await expect(page.getByRole('button', { name: /View Less/i })).toBeVisible();
+    await expect(page.locator('#project-6')).toBeVisible();
+    await expect(page).toHaveURL(/#project-6$/);
   });
 
   test('mobile menu opens and closes', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
 
     await page.locator('.navbar-toggle').click();
     await expect(page.locator('.navbar-links')).toHaveClass(/is-open/);
@@ -123,10 +127,6 @@ test.describe('portfolio mobile QA', () => {
     expect(menu.left).toBeCloseTo(0, 0);
     expect(menu.right).toBeCloseTo(menu.viewport, 0);
 
-    await page.screenshot({
-      path: 'artifacts/mobile-qa/final-360-menu-open.png',
-      fullPage: false,
-    });
 
     await page.locator('.navbar-toggle').click();
     await expect(page.locator('.navbar-links')).not.toHaveClass(/is-open/);
@@ -134,14 +134,14 @@ test.describe('portfolio mobile QA', () => {
 
   test('desktop project toggle is hidden', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
 
     await expect(page.locator('.project-description-toggle').first()).toBeHidden();
   });
 
   test('capture key mobile sections', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
+    await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
 
     for (const section of [
       ['ai', 'ask-ai'],
@@ -152,10 +152,6 @@ test.describe('portfolio mobile QA', () => {
     ]) {
       await page.locator(`#${section[0]}`).scrollIntoViewIfNeeded();
       await page.waitForTimeout(80);
-      await page.screenshot({
-        path: `artifacts/mobile-qa/final-360-${section[1]}-section.png`,
-        fullPage: false,
-      });
     }
   });
 
@@ -167,7 +163,7 @@ test.describe('portfolio mobile QA', () => {
       { width: 768, height: 1024 },
     ]) {
       await page.setViewportSize(profile);
-      await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
+      await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
 
       const undersized = await page.evaluate(() =>
         [...document.querySelectorAll('a,button')]
@@ -202,11 +198,7 @@ test.describe('portfolio mobile QA', () => {
       { name: '1024', width: 1024, height: 768 },
     ]) {
       await page.setViewportSize({ width: profile.width, height: profile.height });
-      await page.goto('http://localhost:5173', { waitUntil: 'networkidle' });
-      await page.screenshot({
-        path: `artifacts/mobile-qa/before-${profile.name}-full.png`,
-        fullPage: true,
-      });
+      await page.goto('http://127.0.0.1:5173', { waitUntil: 'networkidle' });
 
       const report = await page.evaluate(() => {
         const root = document.documentElement;
@@ -251,7 +243,6 @@ test.describe('portfolio mobile QA', () => {
         };
       });
 
-      console.log(`AUDIT ${profile.name}px ${JSON.stringify(report)}`);
     }
   });
 });

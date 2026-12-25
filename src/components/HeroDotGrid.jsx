@@ -4,6 +4,7 @@ function HeroDotGrid() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    // The canvas follows a smoothly eased pointer and cleans up its resize/listeners on unmount.
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -17,6 +18,7 @@ function HeroDotGrid() {
     let width = 0;
     let height = 0;
     let animationFrame;
+    let resizeFrame;
     const startTime = performance.now();
 
     const pointer = {
@@ -27,14 +29,19 @@ function HeroDotGrid() {
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
 
-      width = window.innerWidth;
-      height = window.innerHeight;
+      resizeFrame = window.requestAnimationFrame(() => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        resizeFrame = 0;
+      });
     };
 
     const handlePointerMove = (event) => {
@@ -45,6 +52,18 @@ function HeroDotGrid() {
     const handlePointerLeave = () => {
       pointer.targetX = -1000;
       pointer.targetY = -1000;
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        return;
+      }
+
+      if (!reducedMotion.matches && !animationFrame) {
+        draw(performance.now());
+      }
     };
 
     const draw = (now) => {
@@ -98,6 +117,7 @@ function HeroDotGrid() {
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', handlePointerMove);
     window.addEventListener('pointerleave', handlePointerLeave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     draw(performance.now());
 
@@ -106,6 +126,8 @@ function HeroDotGrid() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerleave', handlePointerLeave);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.cancelAnimationFrame(resizeFrame);
     };
   }, []);
 
