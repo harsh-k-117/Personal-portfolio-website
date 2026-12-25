@@ -19,8 +19,7 @@ function Hero() {
       </p>
 
       <h1>
-        <span className="hero-first-name">Harsh</span>
-        <span className="hero-last-name">Kulkarni.</span>
+        Harsh <span>Kulkarni.</span>
       </h1>
 
       <p className="hero-description">
