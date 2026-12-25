@@ -224,8 +224,8 @@ function Projects() {
         <h2>Things I've <span className="title-accent">Built.</span></h2>
 
         <p className="projects-intro">
-          A collection of projects, experiments and ideas
-          I've worked on along the way.
+          A collection of projects, experiments and ideas I've worked on along the way.<br />
+          Basically, me to Claude: do this project, and make no mistakes.
         </p>
 
         <div className="projects">

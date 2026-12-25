@@ -62,7 +62,7 @@ function HeroDotGrid() {
             ? 0
             : Math.sin((x + y) / 180 - wavePhase);
 
-          let opacity = 0.16 + wave * 0.045;
+          let opacity = 0.18 + wave * 0.045;
           let radius = 1.15 + wave * 0.12;
 
           if (!reducedMotion.matches && finePointer.matches) {
@@ -71,7 +71,7 @@ function HeroDotGrid() {
               -(distance * distance) / (2 * 85 * 85)
             );
 
-            opacity += influence * 0.06;
+            opacity += influence * 0.075;
             radius += influence * 0.22;
           }
 
