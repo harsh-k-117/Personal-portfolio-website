@@ -1,14 +1,12 @@
+import { smoothScrollToElement } from '../utils/smoothScroll';
+
 function Hero() {
   const handleProjectsClick = () => {
-    document.getElementById('projects')?.scrollIntoView({
-      behavior: 'smooth'
-    });
+    smoothScrollToElement(document.getElementById('projects'));
   };
 
   const handleContactClick = () => {
-    document.getElementById('contact')?.scrollIntoView({
-      behavior: 'smooth'
-    });
+    smoothScrollToElement(document.getElementById('contact'));
   };
 
   return (

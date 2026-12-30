@@ -1,14 +1,185 @@
+
 {
   "projects": [
     {
-      "name": "Project Name",
-      "category": "Project Category",
-      "date": "Month Year",
-      "technologies": [],
-      "description": "What the project does.",
-      "features": [],
-      "contributions": [],
+      "name": "Personal Portfolio Website",
+      "category": "Personal Project",
+      "date": "December 2026",
+      "status": "In Progress",
+      "technologies": ["React", "Vite", "JavaScript", "CSS"],
+      "description": "A responsive personal portfolio website showcasing projects, skills, education, and experience.",
+      "features": [
+        "Responsive interface",
+        "Project showcase",
+        "Interactive Ask AI section"
+      ],
+      "contributions": [
+        "Designed and developed the portfolio frontend",
+        "Configured GitHub Actions for automatic deployment"
+      ],
       "achievements": [],
+      "github": "https://github.com/harsh-k-117/Personal-portfolio-website",
+      "live_demo": "https://harsh-k-117.github.io/Personal-portfolio-website/"
+    },
+    {
+      "name": "ReRoute",
+      "category": "Hackathon Project",
+      "event": "Vortexa 3.0",
+      "date": "October 2026",
+      "technologies": ["Python", "FastAPI", "React"],
+      "description": "A planning and simulation system designed to help dispatchers respond to route disruptions.",
+      "features": [
+        "Route planning engine",
+        "Disruption validation",
+        "React dashboard with timelines and route map",
+        "Simulation clock",
+        "Disruption input through forms or text"
+      ],
+      "contributions": [
+        "Contributed to the implementation of the project"
+      ],
+      "achievements": [],
+      "github": "https://github.com/harsh-k-117/ReRoute",
+      "live_demo": ""
+    },
+    {
+      "name": "RuralSaathi",
+      "category": "Hackathon Project",
+      "event": "SCITECH VILLEGETHON 2026",
+      "date": "September 2026",
+      "technologies": ["React", "Node.js", "Express", "SQLite", "Electron"],
+      "description": "A village planning tool designed to help communities evaluate resources, household finances, agricultural risks, and development feasibility.",
+      "features": [
+        "Household financial planning",
+        "Crop risk assessment",
+        "Community resource and skill mapping",
+        "Feasibility testing",
+        "What-if analysis",
+        "Hindi and Marathi language support",
+        "Local-first offline functionality"
+      ],
+      "contributions": [
+        "Worked on the React frontend",
+        "Contributed to documentation",
+        "Worked on GitHub repository management"
+      ],
+      "achievements": [
+        "Won 2nd Prize at SCITECH VILLEGETHON 2026"
+      ],
+      "github": "https://github.com/harsh-k-117/RuralSaathi",
+      "live_demo": ""
+    },
+    {
+      "name": "Travel Recommendation Website",
+      "category": "Personal Project",
+      "date": "July 2026",
+      "technologies": ["HTML", "CSS", "JavaScript", "JSON"],
+      "description": "A travel recommendation website that helps users explore destinations and discover places based on their interests.",
+      "features": [
+        "Country and city search",
+        "Beach and temple recommendations",
+        "Google Maps links",
+        "Responsive layout"
+      ],
+      "contributions": [
+        "Developed the website and recommendation functionality"
+      ],
+      "achievements": [],
+      "github": "https://github.com/harsh-k-117/Travel-Recommendations-website",
+      "live_demo": "https://harsh-k-117.github.io/Travel-Recommendations-website/"
+    },
+    {
+      "name": "Fraud Netra",
+      "category": "Hackathon Project",
+      "event": "RIFT 2026",
+      "date": "February 2026",
+      "technologies": ["Python", "JavaScript", "Data Analysis"],
+      "description": "A web-based system designed to identify potentially suspicious money-muling activity using transaction data and graph analysis.",
+      "features": [
+        "CSV transaction upload",
+        "Transaction analysis",
+        "Risk scoring",
+        "Interactive transaction network graphs"
+      ],
+      "contributions": [
+        "Contributed to project development using AI-assisted coding"
+      ],
+      "achievements": [],
+      "github": "https://github.com/harsh-k-117/RIFT--2026",
+      "live_demo": ""
+    },
+    {
+      "name": "Solar Tracking System",
+      "category": "Academic Project",
+      "date": "April 2025",
+      "technologies": ["LDR Sensors", "DC Motor", "Microcontroller"],
+      "description": "A single-axis solar tracking system designed to adjust a solar panel's orientation based on light intensity.",
+      "features": [
+        "Light detection using LDR sensors",
+        "Motor-controlled panel movement"
+      ],
+      "contributions": [
+        "Led the project team",
+        "Distributed tasks among team members",
+        "Contributed to integration and testing"
+      ],
+      "achievements": [],
+      "github": "",
+      "live_demo": ""
+    },
+    {
+      "name": "Shape Wizard",
+      "category": "Personal Project",
+      "date": "December 2024",
+      "technologies": ["HTML", "CSS", "JavaScript"],
+      "description": "A website that calculates the area of two-dimensional shapes and volume of three-dimensional shapes.",
+      "features": [
+        "2D shape area calculations",
+        "3D shape volume calculations"
+      ],
+      "contributions": [
+        "Developed the website and calculation functionality"
+      ],
+      "achievements": [],
+      "github": "https://github.com/harsh-k-117/Shape-wizard",
+      "live_demo": ""
+    },
+    {
+      "name": "Geo Survey and Data Collection",
+      "category": "Academic Activity",
+      "date": "March 2024",
+      "technologies": ["Field Research", "Data Collection"],
+      "description": "A field survey activity involving demographic data collection and organization.",
+      "features": [
+        "Field data collection",
+        "Demographic data organization",
+        "Grouping and interpreting survey results"
+      ],
+      "contributions": [
+        "Participated in field research",
+        "Collected and organized demographic information"
+      ],
+      "achievements": [],
+      "github": "",
+      "live_demo": ""
+    },
+    {
+      "name": "Car Accident Sensing System",
+      "category": "School Project",
+      "date": "August 2020",
+      "technologies": ["Motion Sensor", "Buzzer"],
+      "description": "A prototype designed to detect possible vehicle accidents and trigger an alert.",
+      "features": [
+        "Motion-based accident detection",
+        "Audible alert using a buzzer"
+      ],
+      "contributions": [
+        "Led the project team",
+        "Contributed to the prototype development"
+      ],
+      "achievements": [
+        "Awarded Most Innovative Project at a science exhibition"
+      ],
       "github": "",
       "live_demo": ""
     }

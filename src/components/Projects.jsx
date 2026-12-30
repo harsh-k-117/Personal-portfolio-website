@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { smoothScrollToElement } from '../utils/smoothScroll';
 import Daily from '../assets/projects/the-daily/daily-img.png';
 import Portfolio from '../assets/projects/portfolio/portfolio-img.png';
 import ReRouteimg from '../assets/projects/reroute/ReRoute-image.jpg';
@@ -78,7 +79,7 @@ function Projects() {
         if (!projectCard) return;
 
         window.history.replaceState(null, '', `#project-${projectId}`);
-        projectCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        smoothScrollToElement(projectCard);
       });
     });
   };
@@ -98,10 +99,7 @@ function Projects() {
           window.history.replaceState(null, '', '#projects');
         }
 
-        toggleButton.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
+        smoothScrollToElement(toggleButton);
       });
     });
   };

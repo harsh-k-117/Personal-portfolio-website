@@ -1,0 +1,30 @@
+{
+  "categories": [
+    {
+      "name": "Programming Languages",
+      "skills": ["HTML", "CSS", "JavaScript", "Python", "C", "C++"]
+    },
+    {
+      "name": "Frameworks and Tools",
+      "skills": ["React", "Node.js", "Git", "GitHub"]
+    },
+    {
+      "name": "Technical Areas",
+      "skills": [
+        "Data Structures and Algorithms",
+        "Prompt Engineering",
+        "Vibe Coding",
+        "Full-stack Web Development"
+      ]
+    },
+    {
+      "name": "Professional Skills",
+      "skills": [
+        "Documentation",
+        "Communication",
+        "Attention to Detail",
+        "English Proficiency"
+      ]
+    }
+  ]
+}

@@ -1,9 +1,28 @@
 import { useState } from 'react';
 import hkIcon from '../assets/hk-icon.png';
+import { smoothScrollTo, smoothScrollToElement } from '../utils/smoothScroll';
 
 function Navbar() {
 
     const [menuOpen, setMenuOpen] = useState(false);
+
+    const handleLinkClick = (event, href) => {
+        event.preventDefault();
+        setMenuOpen(false);
+
+        const targetId = href.slice(1);
+        const target = targetId === 'top'
+            ? null
+            : document.getElementById(targetId);
+
+        if (targetId === 'top') {
+            smoothScrollTo(0);
+        } else {
+            smoothScrollToElement(target);
+        }
+
+        window.history.pushState(null, '', href);
+    };
 
     const links = [
         ['Ask AI', '#ai'],
@@ -21,7 +40,7 @@ function Navbar() {
             <a
             className="navbar-brand"
             href="#top"
-            onClick={() => setMenuOpen(false)}
+            onClick={(event) => handleLinkClick(event, '#top')}
             >
                 <img className="navbar-brand-icon" src={hkIcon} alt="" />
                 <span><span className="title-accent">HK </span> Portfolio</span>
@@ -43,7 +62,11 @@ function Navbar() {
             >
                 {links.map(([label, href]) => (
                     <li key={href}>
-                        <a href={href} onClick={() => setMenuOpen(false)}>
+                        <a
+                            className={label === 'Ask AI' ? 'navbar-ask-ai' : undefined}
+                            href={href}
+                            onClick={(event) => handleLinkClick(event, href)}
+                        >
                             {label}
                         </a>
                     </li>

@@ -1,0 +1,27 @@
+{
+  "education": [
+    {
+      "institution": "Progressive Education Society's Modern College of Engineering",
+      "qualification": "B.Tech",
+      "field": "Data Science",
+      "start": "July 2024",
+      "end": "Present",
+      "grade": "8.5 CGPA"
+    },
+    {
+      "institution": "MIT Junior College",
+      "qualification": "Higher Secondary Education",
+      "field": "Science",
+      "start": "August 2022",
+      "end": "March 2024",
+      "grade": "70%"
+    },
+    {
+      "institution": "Bharatiya Vidya Bhavan",
+      "qualification": "School Education",
+      "start": "July 2009",
+      "end": "April 2022",
+      "grade": "84.6%"
+    }
+  ]
+}
