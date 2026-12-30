@@ -1,0 +1,16 @@
+{
+  "projects": [
+    {
+      "name": "Project Name",
+      "category": "Project Category",
+      "date": "Month Year",
+      "technologies": [],
+      "description": "What the project does.",
+      "features": [],
+      "contributions": [],
+      "achievements": [],
+      "github": "",
+      "live_demo": ""
+    }
+  ]
+}
